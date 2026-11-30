@@ -149,8 +149,8 @@ tests/e2e/       Playwright 시나리오
 <!-- DORA START -->
 ## Weekly DORA Report
 
-- Lead Time: N/A
-- Deployment Frequency: 0 deployments/week
+- Lead Time: 0.01 hours
+- Deployment Frequency: 1 deployments/week
 - MTTR: N/A
-- Change Failure Rate: N/A
+- Change Failure Rate: 0.0 %
 <!-- DORA END -->
