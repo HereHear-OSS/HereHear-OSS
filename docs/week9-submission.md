@@ -27,7 +27,7 @@ docker run --rm -p 127.0.0.1:8080:80 herehear:week9-local
 - npm과 GitHub Actions 의존성을 매주 월요일 오전 9시(한국 시간)에 검사합니다.
 - npm 개발 의존성 버전 업데이트를 patch와 minor 그룹으로 나눕니다.
 - 같은 레포에서 열린 Dependabot의 npm 개발 의존성 patch 그룹 PR은 기존 CI가 성공하면 자동 squash merge를 시도합니다. 병합 직전 PR의 커밋이 CI에서 통과한 커밋과 일치하는지 확인합니다.
-- 제출 문서 작성 시점에는 자동 병합 대상 PR이 아직 확인되지 않아 실제 병합은 검증 전입니다.
+- [개발 의존성 minor 그룹 PR #32](https://github.com/HereHear-OSS/HereHear-OSS/pull/32)이 자동 생성된 것을 확인했습니다. 제출 시점까지 patch 그룹 PR의 실제 자동 병합은 검증 전입니다.
 
 [Dependabot 설정](../.github/dependabot.yml) · [자동 병합 워크플로](../.github/workflows/dependabot-auto-merge.yml)
 
