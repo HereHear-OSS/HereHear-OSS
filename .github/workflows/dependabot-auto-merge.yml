@@ -1,0 +1,33 @@
+name: Merge Dependabot patches
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/npm_and_yarn/npm-dev-patch-')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge the verified patch PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh pr list --base main --head "$HEAD_BRANCH" --author 'app/dependabot' \
+            --state open --json number,headRefOid,isDraft \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\" and .isDraft == false) | .number")
+          if [[ -n "$pr" ]]; then
+            gh pr merge "$pr" --squash --match-head-commit "$HEAD_SHA"
+          fi
