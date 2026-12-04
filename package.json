@@ -1,8 +1,15 @@
 {
-  "name": "herehear",
-  "private": true,
-  "version": "0.1.0",
+  "name": "@herehear-oss/herehear",
+  "version": "1.0.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HereHear-OSS/HereHear-OSS.git"
+  },
+  "files": ["dist"],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
