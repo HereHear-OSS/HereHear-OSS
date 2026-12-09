@@ -2,17 +2,59 @@ name: Health Check
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['api/health.js', '.github/workflows/health-check.yml']
+  pull_request:
+    branches: [main]
+    paths: ['api/health.js', 'tests/health.test.js', '.github/workflows/health-check.yml']
+
+permissions:
+  contents: read
 
 jobs:
-  health-check:
+  endpoint-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Service
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/health.test.js
+
+  monitor:
+    if: github.event_name != 'pull_request'
+    needs: endpoint-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SERVICE_URL: ${{ vars.SERVICE_URL || 'https://herehear-oss.vercel.app' }}
+    steps:
+      - name: Check frontend and serverless function
+        shell: bash
         run: |
-          if ! curl -fL --max-time 15 https://here-hear-ot16p8c0o-tangtangcucu.vercel.app/; then
-            echo "Service is down!"
-          else
-            echo "Service is healthy!"
-          fi
+          set -euo pipefail
+          base="${SERVICE_URL%/}"
+          curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 10 \
+            --max-time 15 "$base/api/health" -o health.json
+          python3 - <<'PY'
+          import json
+          from datetime import datetime
+          with open('health.json') as source:
+              data = json.load(source)
+          assert data.get('status') == 'ok', 'Unhealthy function response'
+          assert data.get('service') == 'herehear', 'Unexpected service'
+          datetime.fromisoformat(data['timestamp'].replace('Z', '+00:00'))
+          PY
+          curl --fail --silent --show-error --max-time 15 "$base/" -o index.html
+          grep -q 'id="root"' index.html
+          curl --fail --silent --show-error --max-time 15 "$base/saved" -o saved.html
+          grep -q 'id="root"' saved.html
+          printf '### Healthy\n\nFrontend, /saved and serverless endpoint passed: %s\n' "$base" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record failure
+        if: failure()
+        run: |
+          echo '::error::Health check failed. Inspect failed step and Vercel runtime logs.'
+          echo '### Unhealthy — inspect failed step and Vercel runtime logs.' >> "$GITHUB_STEP_SUMMARY"

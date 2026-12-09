@@ -102,6 +102,8 @@ npm run build            # 배포용 빌드
 
 ## Vercel 배포와 PR 프리뷰
 
+배포 구성, Docker 전략, 모니터링 및 과제 제출 링크는 [배포 문서](docs/deployment.md)를 참고하세요.
+
 GitHub 저장소를 Vercel 프로젝트에 연결하고 운영 브랜치를 `main`으로 설정합니다.
 빌드 명령은 `npm run build`, 출력 디렉터리는 `dist`를 사용합니다.
 
