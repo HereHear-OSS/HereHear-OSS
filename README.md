@@ -100,6 +100,21 @@ npm run build            # 배포용 빌드
 
 자세한 개발 환경과 명령어는 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
 
+## Vercel 배포와 PR 프리뷰
+
+GitHub 저장소를 Vercel 프로젝트에 연결하고 운영 브랜치를 `main`으로 설정합니다.
+빌드 명령은 `npm run build`, 출력 디렉터리는 `dist`를 사용합니다.
+
+Vercel의 Environment Variables에 `VITE_SUPABASE_URL`과 `VITE_SUPABASE_ANON_KEY`를
+Production과 Preview 환경에 각각 등록합니다. 로컬 `.env` 파일은 업로드하지 않습니다.
+환경 변수를 변경한 경우 새로 배포해야 적용됩니다.
+
+1. 작업 브랜치의 변경 사항을 GitHub에 push하고 `main`을 대상으로 PR을 만듭니다.
+2. PR의 Vercel 배포 상태에서 Preview URL을 열고 지도와 익명 로그인 동작을 확인합니다.
+3. 검토 후 `main`에 병합하면 운영 배포가 실행됩니다.
+
+과제 증빙에는 운영 URL, PR의 Preview URL, 배포 성공 기록을 함께 남깁니다.
+
 ## 폴더 구조
 
 ```
