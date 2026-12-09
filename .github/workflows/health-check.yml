@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      service_url:
+        description: '검사할 배포 URL (비우면 운영 URL)'
+        required: false
+        type: string
   push:
     branches: [main]
     paths: ['api/health.js', '.github/workflows/health-check.yml']
@@ -30,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SERVICE_URL: ${{ vars.SERVICE_URL || 'https://herehear-oss.vercel.app' }}
+      SERVICE_URL: ${{ inputs.service_url || vars.SERVICE_URL || 'https://herehear-oss.vercel.app' }}
     steps:
       - name: Check frontend and serverless function
         shell: bash

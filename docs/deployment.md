@@ -58,11 +58,18 @@ DB 쿼리, 사용자 로그인, 음원 재생 성공까지 의미하지 않는 l
 - 운영 사이트: https://herehear-oss.vercel.app
 - 서버리스 헬스체크: https://herehear-oss.vercel.app/api/health
 - PR 및 Preview 배포 결과: https://github.com/HereHear-OSS/HereHear-OSS/pull/38
+- Preview 사이트: https://herehear-oss-git-docs-vercel-preview-guide-here-hear-oss.vercel.app
+- Preview 함수: https://herehear-oss-git-docs-vercel-preview-guide-here-hear-oss.vercel.app/api/health
 - 헬스체크 워크플로우/실행 기록: https://github.com/HereHear-OSS/HereHear-OSS/actions/workflows/health-check.yml
 - Docker 발행 기록: https://github.com/HereHear-OSS/HereHear-OSS/actions/workflows/publish-docker.yml
 - Docker 이미지: https://github.com/orgs/HereHear-OSS/packages
 
 링크 존재와 실행 성공은 구분한다. 운영 함수 및 주기 검사 완료 여부는 실제 배포/Actions 결과로 확인한다.
+
+2026-12-10 확인: Preview 함수에서 정상 JSON을 확인했고 `/saved` 직접 접근도 성공했다.
+Preview 앱에는 익명 세션 오류가 표시되어 Supabase 설정 또는 실제 인증 오류 확인이 남아 있다.
+운영 사이트는 HTTP 200 응답을 확인했다. 새 함수의 운영 반영과 주기 실행은 PR 승인·병합 후 확인한다.
+수동 실행에서는 `service_url`에 Preview 주소를 입력해 병합 전에도 같은 검사를 실행할 수 있다.
 
 ## 로컬 검증
 
