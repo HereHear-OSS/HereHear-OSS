@@ -71,6 +71,11 @@ Preview 앱에는 익명 세션 오류가 표시되어 Supabase 설정 또는 �
 운영 사이트는 HTTP 200 응답을 확인했다. 새 함수의 운영 반영과 주기 실행은 PR 승인·병합 후 확인한다.
 수동 실행에서는 `service_url`에 Preview 주소를 입력해 병합 전에도 같은 검사를 실행할 수 있다.
 
+외부 모니터링 실행 [Health Check #238](https://github.com/HereHear-OSS/HereHear-OSS/actions/runs/48358487547)은
+Preview 인증 보호로 실패했다. 비로그인 요청은 Vercel SSO로 HTTP 302 리다이렉트됨을 확인했다.
+이는 모니터링 성공 증빙이 아니며, 로그인된 브라우저에서 확인한 함수 응답과 구분한다.
+보호 설정은 유지한다. PR 병합 후 공개 운영 URL을 대상으로 성공 실행 기록을 추가해야 한다.
+
 ## 로컬 검증
 
 ```bash

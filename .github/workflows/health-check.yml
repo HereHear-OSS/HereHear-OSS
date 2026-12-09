@@ -42,8 +42,16 @@ jobs:
         run: |
           set -euo pipefail
           base="${SERVICE_URL%/}"
-          curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 10 \
-            --max-time 15 "$base/api/health" -o health.json
+          fetch_200() {
+            local code
+            code=$(curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 10 \
+              --max-time 15 --write-out '%{http_code}' "$1" -o "$2")
+            if [[ "$code" != 200 ]]; then
+              echo "::error::Expected HTTP 200, got $code from $1. Preview may require Vercel authentication."
+              return 1
+            fi
+          }
+          fetch_200 "$base/api/health" health.json
           python3 - <<'PY'
           import json
           from datetime import datetime
@@ -53,9 +61,9 @@ jobs:
           assert data.get('service') == 'herehear', 'Unexpected service'
           datetime.fromisoformat(data['timestamp'].replace('Z', '+00:00'))
           PY
-          curl --fail --silent --show-error --max-time 15 "$base/" -o index.html
+          fetch_200 "$base/" index.html
           grep -q 'id="root"' index.html
-          curl --fail --silent --show-error --max-time 15 "$base/saved" -o saved.html
+          fetch_200 "$base/saved" saved.html
           grep -q 'id="root"' saved.html
           printf '### Healthy\n\nFrontend, /saved and serverless endpoint passed: %s\n' "$base" >> "$GITHUB_STEP_SUMMARY"
       - name: Record failure
