@@ -7,6 +7,7 @@ import { checkPositionUsable } from '../lib/location';
 import { createFootprint } from '../services/footprintService';
 import { toErrorCode } from '../lib/appError';
 import { useFeatures } from '../components/common/FeatureProvider';
+import FeatureUnavailable from '../components/common/FeatureUnavailable';
 
 /**
  * 등록 화면: 현재 GPS 위치로만 등록한다 (지도에서 임의 위치 지정 불가).
@@ -34,7 +35,9 @@ export default function RegisterPage() {
     }
   }
 
-  if (!flags.musicRegistration) return <section className="page"><h2>음악 등록 준비 중</h2><p>현재 음악 등록 기능을 사용할 수 없어요.</p></section>;
+  if (!flags.musicRegistration) {
+    return <FeatureUnavailable title="음악 등록 준비 중" description="현재 음악 등록 기능을 사용할 수 없어요." />;
+  }
   return (
     <section className="page">
       <h2>현재 위치에 음악 남기기</h2>

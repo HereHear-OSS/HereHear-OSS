@@ -9,8 +9,8 @@ import { ERROR_CODES } from '../../constants/errors';
  * 곡 + 메시지 입력 폼.
  * props: onSubmit({ songId, message }) => Promise<void>, disabled, errorCode
  *
+ * 저장 중에는 버튼을 잠가 중복 제출을 막고, 서버 오류(errorCode)는 입력 검증 오류 다음으로 표시한다.
  * TODO(7주): 글자 수 표시, 입력 검증 메시지 다듬기
- * TODO(8주): 저장 중 버튼 잠금(중복 제출 방지), 서버 에러(DUPLICATE_SONG 등) 표시
  */
 export default function RegisterForm({ onSubmit, disabled, errorCode }) {
   const [songId, setSongId] = useState('');

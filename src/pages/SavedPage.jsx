@@ -1,5 +1,6 @@
 import SavedList from '../components/saved/SavedList';
 import { useFeatures } from '../components/common/FeatureProvider';
+import FeatureUnavailable from '../components/common/FeatureUnavailable';
 
 /**
  * 저장 목록 화면.
@@ -7,7 +8,9 @@ import { useFeatures } from '../components/common/FeatureProvider';
  */
 export default function SavedPage() {
   const { flags } = useFeatures();
-  if (!flags.savedFootprints) return <section className="page"><h2>저장 목록 준비 중</h2><p>현재 저장 목록을 사용할 수 없어요.</p></section>;
+  if (!flags.savedFootprints) {
+    return <FeatureUnavailable title="저장 목록 준비 중" description="현재 저장 목록을 사용할 수 없어요." />;
+  }
   return (
     <section className="page">
       <h2>저장한 발자국</h2>
