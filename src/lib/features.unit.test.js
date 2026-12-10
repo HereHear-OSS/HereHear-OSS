@@ -75,3 +75,26 @@ describe('A/B allocation and tracking', () => {
     expect(trackExperimentEvent({ ...event, variant: 'C' }, store)).toBeNull();
   });
 });
+
+describe('visitor ID generation', () => {
+  it('stores a newly generated visitor ID in browser storage by default', async () => {
+    const { vi } = await import('vitest');
+    vi.resetModules();
+    const events = await import('./experimentEvents.js');
+    expect(events.browserStorage()).toBe(window.localStorage);
+    const id = events.getVisitorId(undefined, () => 'generated-visitor');
+    expect(id).toBe('generated-visitor');
+    expect(window.localStorage.getItem(VISITOR_KEY)).toBe('generated-visitor');
+  });
+
+  it('keeps a stable in-memory ID when storage is blocked', async () => {
+    const { vi } = await import('vitest');
+    vi.resetModules();
+    const events = await import('./experimentEvents.js');
+    const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+    const newId = vi.fn(() => 'memory-visitor');
+    expect(events.getVisitorId(blocked, newId)).toBe('memory-visitor');
+    expect(events.getVisitorId(blocked, newId)).toBe('memory-visitor');
+    expect(newId).toHaveBeenCalledOnce();
+  });
+});

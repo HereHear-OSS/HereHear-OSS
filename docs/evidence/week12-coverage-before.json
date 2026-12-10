@@ -1,0 +1,25 @@
+{
+  "measuredAt": "2026-12-10",
+  "commit": "014e6f6 (week12 시작 전 main)",
+  "scope": "src/**/*.{js,jsx} (main.jsx, 테스트 제외)",
+  "lines": {
+    "pct": 20.66,
+    "covered": 149,
+    "total": 721
+  },
+  "statements": {
+    "pct": 20.66,
+    "covered": 149,
+    "total": 721
+  },
+  "functions": {
+    "pct": 30.23,
+    "covered": 13,
+    "total": 43
+  },
+  "branches": {
+    "pct": 67.03,
+    "covered": 61,
+    "total": 91
+  }
+}

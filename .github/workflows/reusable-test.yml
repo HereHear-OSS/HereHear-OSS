@@ -51,8 +51,30 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Unit tests
-        run: npm test -- --reporter=verbose
+      # 80% 미만이면 vitest 가 실패 코드로 종료해 PR 검사가 실패한다. (vite.config.js thresholds)
+      - name: Unit tests with coverage gate (80%)
+        run: npm run test:coverage -- --reporter=verbose
+
+      - name: Publish coverage summary
+        if: always() && matrix.os == 'ubuntu-latest' && matrix.node == '24' && hashFiles('coverage/coverage-summary.json') != ''
+        shell: bash
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const total = JSON.parse(fs.readFileSync("coverage/coverage-summary.json", "utf8")).total;
+            const rows = ["lines", "statements", "functions", "branches"].map((key) =>
+              `| ${key} | ${total[key].pct}% | ${total[key].covered}/${total[key].total} | ${total[key].pct >= 80 ? "✅" : "❌"} |`);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              ["### Unit test coverage (threshold 80%)", "", "| metric | % | covered | gate |", "| --- | --- | --- | --- |", ...rows, ""].join("\n"));
+          '
+
+      - name: Upload coverage report
+        if: always() && matrix.os == 'ubuntu-latest' && matrix.node == '24' && hashFiles('coverage/coverage-summary.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 14
 
       - name: Install Chromium
         if: matrix.os == 'ubuntu-latest' && matrix.node == '24'
@@ -69,3 +91,13 @@ jobs:
           VITE_FLAG_SAVED_FOOTPRINTS: 'false'
           VITE_FLAG_DISCOVERY_GUIDE: 'false'
         run: npm run test:e2e -- tests/e2e/features.spec.js --reporter=list
+
+      # 실패한 E2E 의 스크린샷(test-failed-*.png)과 trace 를 내려받을 수 있게 남긴다.
+      - name: Upload Playwright failure artifacts
+        if: failure() && matrix.os == 'ubuntu-latest' && matrix.node == '24'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14

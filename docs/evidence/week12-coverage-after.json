@@ -1,0 +1,26 @@
+{
+  "measuredAt": "2026-12-10",
+  "commit": "feature/week12-tdd-coverage",
+  "scope": "src/**/*.{js,jsx} (main.jsx, 테스트 제외)",
+  "threshold": 80,
+  "lines": {
+    "pct": 99.22,
+    "covered": 772,
+    "total": 778
+  },
+  "statements": {
+    "pct": 99.22,
+    "covered": 772,
+    "total": 778
+  },
+  "functions": {
+    "pct": 98.57,
+    "covered": 69,
+    "total": 70
+  },
+  "branches": {
+    "pct": 97.24,
+    "covered": 282,
+    "total": 290
+  }
+}

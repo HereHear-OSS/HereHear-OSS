@@ -17,3 +17,16 @@ export function checkPositionUsable(position, now = Date.now()) {
   }
   return { ok: true };
 }
+
+/** watchPosition 옵션: 고정밀, 캐시된 측정값 사용 안 함, 15초 제한 */
+export const GEOLOCATION_OPTIONS = Object.freeze({ enableHighAccuracy: true, maximumAge: 0, timeout: 15_000 });
+
+/** GeolocationPosition → 앱 위치 형식 */
+export function toAppPosition({ coords, timestamp }) {
+  return { lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy, timestamp };
+}
+
+/** GeolocationPositionError → ERROR_CODES (권한 거부만 구분, 나머지는 측정 실패) */
+export function toLocationErrorCode(error) {
+  return error.code === error.PERMISSION_DENIED ? ERROR_CODES.LOCATION_DENIED : ERROR_CODES.LOCATION_UNAVAILABLE;
+}

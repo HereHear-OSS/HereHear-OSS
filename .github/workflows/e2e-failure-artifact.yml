@@ -1,0 +1,71 @@
+name: E2E failure artifact check
+
+# 실패한 E2E 가 스크린샷 아티팩트를 남기는지 검증한다.
+# 의도적으로 실패하는 시나리오(tests/e2e/screenshot.demo.spec.js)를 실행하고,
+# 실패 + PNG 생성이 모두 확인될 때만 성공한다. 시나리오가 통과하면 오히려 실패 처리한다.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - playwright.config.js
+      - 'tests/e2e/**'
+      - .github/workflows/e2e-failure-artifact.yml
+
+permissions:
+  contents: read
+
+jobs:
+  failure-screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up project
+        uses: ./.github/actions/setup-project
+        with:
+          node-version: '24'
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run intentionally failing scenario
+        id: demo
+        continue-on-error: true
+        env:
+          E2E_FAILURE_DEMO: '1'
+        run: npx playwright test tests/e2e/screenshot.demo.spec.js --reporter=list
+
+      - name: Verify failure produced a screenshot
+        shell: bash
+        env:
+          DEMO_OUTCOME: ${{ steps.demo.outcome }}
+        run: |
+          set -euo pipefail
+          if [[ "$DEMO_OUTCOME" != failure ]]; then
+            echo "::error::The demo scenario was expected to fail but finished with: $DEMO_OUTCOME"
+            exit 1
+          fi
+          mapfile -t shots < <(find test-results -name 'test-failed-*.png')
+          if (( ${#shots[@]} == 0 )); then
+            echo '::error::No failure screenshot was written to test-results/'
+            exit 1
+          fi
+          {
+            echo '### Playwright failure artifact'
+            echo
+            echo 'Intentional failure captured. Download the `playwright-failure-screenshot` artifact.'
+            echo
+            printf -- '- `%s`\n' "${shots[@]}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload failure screenshot and trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-screenshot
+          path: test-results/
+          if-no-files-found: error
+          retention-days: 14
