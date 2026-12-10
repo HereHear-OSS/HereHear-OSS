@@ -70,7 +70,7 @@ jobs:
 
       - name: Upload coverage report
         if: always() && matrix.os == 'ubuntu-latest' && matrix.node == '24' && hashFiles('coverage/coverage-summary.json') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage/
@@ -95,7 +95,7 @@ jobs:
       # 실패한 E2E 의 스크린샷(test-failed-*.png)과 trace 를 내려받을 수 있게 남긴다.
       - name: Upload Playwright failure artifacts
         if: failure() && matrix.os == 'ubuntu-latest' && matrix.node == '24'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-failure-${{ github.run_attempt }}
           path: test-results/

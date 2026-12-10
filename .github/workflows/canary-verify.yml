@@ -50,7 +50,7 @@ jobs:
           echo 'Isolated HTTP fixture: 1% → 10% → 50% → 100% completed.' >> "$GITHUB_STEP_SUMMARY"
           echo 'HTTP 503 injected at 50%: automatically restored 0%, recovery health verified.' >> "$GITHUB_STEP_SUMMARY"
           echo 'No production traffic was changed. See JSON artifact for individual health checks.' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: week11-canary-evidence
