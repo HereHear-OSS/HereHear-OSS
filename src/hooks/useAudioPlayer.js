@@ -6,7 +6,7 @@ import { ERROR_CODES } from '../constants/errors';
  * @param {boolean} canPlay 반경 안 + 위치 유효 여부. false 가 되면 재생을 중지한다.
  * @returns {{ playingUrl: string|null, errorCode: string|null, play: (url:string)=>Promise<void>, stop: ()=>void }}
  *
- * TODO(10주): 반경 이탈/위치 유효성 상실 시 자동 중지 확인, 재생 종료 이벤트 처리
+ * 곡이 끝나거나 재생 중 오류가 나면 재생 상태를 해제한다. 반경 이탈 시 자동 중지.
  */
 export function useAudioPlayer(canPlay) {
   const audioRef = useRef(null);
@@ -25,17 +25,15 @@ export function useAudioPlayer(canPlay) {
       stop();
       const audio = new Audio(url);
       audioRef.current = audio;
-      audio.addEventListener('ended', () => {
+      // 이미 다른 곡으로 바뀐 오디오의 이벤트는 무시한다.
+      const release = (code) => () => {
         if (audioRef.current !== audio) return;
         audioRef.current = null;
         setPlayingUrl(null);
-      });
-      audio.addEventListener('error', () => {
-        if (audioRef.current !== audio) return;
-        audioRef.current = null;
-        setPlayingUrl(null);
-        setErrorCode(ERROR_CODES.AUDIO_FAILED);
-      });
+        if (code) setErrorCode(code);
+      };
+      audio.addEventListener('ended', release(null));
+      audio.addEventListener('error', release(ERROR_CODES.AUDIO_FAILED));
       try {
         await audio.play();
         setPlayingUrl(url);
