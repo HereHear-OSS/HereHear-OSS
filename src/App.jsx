@@ -6,11 +6,13 @@ import BottomNav from './components/common/BottomNav';
 import ErrorBanner from './components/common/ErrorBanner';
 import { useAnonymousSession } from './hooks/useAnonymousSession';
 import { isSupabaseConfigured } from './lib/supabaseClient';
+import { FeatureProvider } from './components/common/FeatureProvider';
 
 export default function App() {
-  const { loading, error } = useAnonymousSession();
+  const { user, loading, error } = useAnonymousSession();
 
   return (
+    <FeatureProvider userId={user?.id}>
     <div className="app">
       {!isSupabaseConfigured && (
         <ErrorBanner message=".env 에 Supabase 설정이 없어요. (.env.example 참고)" />
@@ -29,5 +31,6 @@ export default function App() {
       )}
       <BottomNav />
     </div>
+    </FeatureProvider>
   );
 }

@@ -117,6 +117,10 @@ Production과 Preview 환경에 각각 등록합니다. 로컬 `.env` 파일은 
 
 과제 증빙에는 운영 URL, PR의 Preview URL, 배포 성공 기록을 함께 남깁니다.
 
+## 기능 플래그와 A/B 실험
+
+기능 플래그 3개와 A/B 실험의 설정·검증 로그는 [11주차 제출 문서](docs/week11-submission.md)를 참고하세요.
+
 ## 폴더 구조
 
 ```
