@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { distanceMeters } from './geo';
+import { EARTH_RADIUS_M, distanceMeters, isWithinRadius } from './geo';
 
 // 6주차 TODO → 12주차 TDD 사이클 1: 두 좌표 사이 거리(Haversine)
 const SEOUL_CITY_HALL = { lat: 37.5665, lng: 126.978 };
@@ -36,5 +36,42 @@ describe('distanceMeters', () => {
 
   test('날짜 변경선을 넘는 두 점은 짧은 쪽 거리로 계산한다', () => {
     expect(distanceMeters({ lat: 0, lng: 179.9 }, { lat: 0, lng: -179.9 })).toBeCloseTo(22_239, -1);
+  });
+});
+
+// 12주차 TDD 사이클 2: 반경 판정 (제안서 8장 경계 테스트)
+// 북쪽으로 meters 만큼 떨어진 좌표. 위도 방향 이동은 대원 거리와 정확히 같다.
+const north = (origin, meters) => ({ lat: origin.lat + (meters / EARTH_RADIUS_M) * (180 / Math.PI), lng: origin.lng });
+
+describe('isWithinRadius', () => {
+  test('2km 바로 안쪽(1,999m) 좌표는 반경 안이다', () => {
+    expect(isWithinRadius(SEOUL_CITY_HALL, north(SEOUL_CITY_HALL, 1_999))).toBe(true);
+  });
+
+  test('2km 바로 바깥쪽(2,001m) 좌표는 반경 밖이다', () => {
+    expect(isWithinRadius(SEOUL_CITY_HALL, north(SEOUL_CITY_HALL, 2_001))).toBe(false);
+  });
+
+  test('정확히 경계 거리인 좌표는 포함한다', () => {
+    const edge = north(SEOUL_CITY_HALL, 2_000);
+    expect(isWithinRadius(SEOUL_CITY_HALL, edge, distanceMeters(SEOUL_CITY_HALL, edge))).toBe(true);
+  });
+
+  test('반경을 지정하지 않으면 정책 반경 2,000m를 쓴다', () => {
+    const point = north(SEOUL_CITY_HALL, 1_500);
+    expect(isWithinRadius(SEOUL_CITY_HALL, point)).toBe(true);
+    expect(isWithinRadius(SEOUL_CITY_HALL, point, 1_000)).toBe(false);
+  });
+
+  test.each([
+    ['현재 위치 없음', null, SEOUL_CITY_HALL],
+    ['대상 좌표 없음', SEOUL_CITY_HALL, undefined],
+    ['위도가 숫자가 아님', { lat: '37.5', lng: 126.9 }, { lat: 37.5, lng: 126.9 }],
+    ['NaN 좌표', { lat: Number.NaN, lng: 126.9 }, SEOUL_CITY_HALL],
+    ['위도 범위 초과', { lat: 91, lng: 126.978 }, { lat: 91, lng: 126.978 }],
+    ['경도 범위 초과', { lat: 37.5, lng: 181 }, { lat: 37.5, lng: 181 }],
+  ])('%s이면 예외 없이 반경 밖으로 처리한다', (_label, a, b) => {
+    expect(() => isWithinRadius(a, b)).not.toThrow();
+    expect(isWithinRadius(a, b)).toBe(false);
   });
 });

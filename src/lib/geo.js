@@ -1,6 +1,6 @@
 import { POLICY } from '../constants/policy';
 
-/** 평균 지구 반지름(IUGG). PostGIS geography 거리와 0.5% 이내로 일치한다. */
+/** 평균 지구 반지름(IUGG). 구면 근사라 PostGIS 타원체 거리와 최대 약 0.5% 차이가 날 수 있다. */
 export const EARTH_RADIUS_M = 6_371_008.8;
 
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
