@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/((?!api(?:/|$)|assets(?:/|$)).*)", "destination": "/index.html" }
+    { "source": "/((?!api(?:/|$)|assets(?:/|$)|release-config\\.json$).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/release-config.json", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
   ]
 }

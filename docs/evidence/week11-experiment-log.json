@@ -1,0 +1,56 @@
+{
+  "source": "synthetic verification; not real user data",
+  "generatedAt": "2026-12-10T10:04:30.364Z",
+  "experiment": "discovery-cta-v1",
+  "allocation": {
+    "visitors": 1000,
+    "counts": {
+      "A": 488,
+      "B": 512
+    },
+    "repeatedAssignmentsConsistent": true
+  },
+  "targeting": {
+    "included": {
+      "musicRegistration": true,
+      "savedFootprints": true,
+      "discoveryGuide": true
+    },
+    "excluded": {
+      "musicRegistration": false,
+      "savedFootprints": false,
+      "discoveryGuide": false
+    }
+  },
+  "exposureDeduplication": "passed",
+  "events": [
+    {
+      "experiment": "discovery-cta-v1",
+      "variant": "A",
+      "visitorId": "synthetic-0",
+      "type": "exposure",
+      "timestamp": "2026-12-10T10:04:30.357Z"
+    },
+    {
+      "experiment": "discovery-cta-v1",
+      "variant": "A",
+      "visitorId": "synthetic-0",
+      "type": "cta_click",
+      "timestamp": "2026-12-10T10:04:30.363Z"
+    },
+    {
+      "experiment": "discovery-cta-v1",
+      "variant": "B",
+      "visitorId": "synthetic-3",
+      "type": "exposure",
+      "timestamp": "2026-12-10T10:04:30.363Z"
+    },
+    {
+      "experiment": "discovery-cta-v1",
+      "variant": "B",
+      "visitorId": "synthetic-3",
+      "type": "cta_click",
+      "timestamp": "2026-12-10T10:04:30.363Z"
+    }
+  ]
+}

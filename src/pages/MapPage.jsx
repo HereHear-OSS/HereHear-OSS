@@ -6,6 +6,7 @@ import { useGeolocation } from '../hooks/useGeolocation';
 import { useFootprints } from '../hooks/useFootprints';
 import { useAudioPlayer } from '../hooks/useAudioPlayer';
 import { checkPositionUsable } from '../lib/location';
+import DiscoveryGuide from '../components/common/DiscoveryGuide';
 
 /**
  * 발견 화면: 지도 → 마커 선택 → 바텀시트 → 재생/좋아요/즐겨찾기
@@ -26,6 +27,7 @@ export default function MapPage() {
   return (
     <section className="page page-map">
       <LocationStatus position={position} status={status} errorCode={errorCode} />
+      <DiscoveryGuide />
       <MapView
         position={position}
         footprints={footprints}

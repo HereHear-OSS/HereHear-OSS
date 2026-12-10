@@ -5,6 +5,7 @@ import { useGeolocation } from '../hooks/useGeolocation';
 import { checkPositionUsable } from '../lib/location';
 import { createFootprint } from '../services/footprintService';
 import { ERROR_CODES } from '../constants/errors';
+import { useFeatures } from '../components/common/FeatureProvider';
 
 /**
  * 등록 화면: 현재 GPS 위치로만 등록한다 (지도에서 임의 위치 지정 불가).
@@ -12,11 +13,13 @@ import { ERROR_CODES } from '../constants/errors';
  * TODO(8주): 서버 중복 에러 → DUPLICATE_SONG 표시
  */
 export default function RegisterPage() {
+  const { flags } = useFeatures();
   const { position, status, errorCode } = useGeolocation();
   const [submitErrorCode, setSubmitErrorCode] = useState(null);
   const usable = checkPositionUsable(position);
 
   async function handleSubmit({ songId, message }) {
+    if (!flags.musicRegistration) return;
     if (!usable.ok) {
       setSubmitErrorCode(usable.code);
       return;
@@ -31,6 +34,7 @@ export default function RegisterPage() {
     }
   }
 
+  if (!flags.musicRegistration) return <section className="page"><h2>음악 등록 준비 중</h2><p>현재 음악 등록 기능을 사용할 수 없어요.</p></section>;
   return (
     <section className="page">
       <h2>현재 위치에 음악 남기기</h2>

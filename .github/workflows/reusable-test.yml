@@ -61,3 +61,11 @@ jobs:
       - name: E2E tests (Chromium)
         if: matrix.os == 'ubuntu-latest' && matrix.node == '24'
         run: npm run test:e2e -- --reporter=list
+
+      - name: Feature kill-switch E2E tests
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24'
+        env:
+          VITE_FLAG_MUSIC_REGISTRATION: 'false'
+          VITE_FLAG_SAVED_FOOTPRINTS: 'false'
+          VITE_FLAG_DISCOVERY_GUIDE: 'false'
+        run: npm run test:e2e -- tests/e2e/features.spec.js --reporter=list

@@ -1,0 +1,58 @@
+name: Canary Rollout Verification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/lib/canary*'
+      - api/health.js
+      - src/lib/cohort.js
+      - src/hooks/useReleaseConfig.js
+      - src/components/common/FeatureProvider.jsx
+      - public/release-config.json
+      - 'scripts/lib/canary*'
+      - scripts/verify-canary.js
+      - tests/canary-controller.test.js
+      - .github/workflows/canary-verify.yml
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'src/lib/canary*'
+      - src/lib/cohort.js
+      - src/hooks/useReleaseConfig.js
+      - src/components/common/FeatureProvider.jsx
+      - api/health.js
+      - tests/canary-controller.test.js
+      - public/release-config.json
+      - .github/workflows/canary-verify.yml
+
+permissions:
+  contents: read
+
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test rollback edge cases
+        run: node --test tests/canary-controller.test.js
+      - name: Verify healthy rollout and HTTP 503 rollback in isolated fixtures
+        run: node scripts/verify-canary.js
+      - name: Record verified outcomes
+        run: |
+          echo '### Canary scenario verification' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Isolated HTTP fixture: 1% → 10% → 50% → 100% completed.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'HTTP 503 injected at 50%: automatically restored 0%, recovery health verified.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'No production traffic was changed. See JSON artifact for individual health checks.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week11-canary-evidence
+          path: docs/evidence/week11-canary-log.json
+          if-no-files-found: error
