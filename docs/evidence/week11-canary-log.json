@@ -1,0 +1,379 @@
+{
+  "source": "isolated HTTP integration scenarios with synthetic cohorts; not production traffic",
+  "generatedAt": "2026-12-10T10:23:58.622Z",
+  "healthy": {
+    "scenario": "healthy rollout 1-10-50-100%",
+    "outcome": "completed",
+    "events": [
+      {
+        "type": "health_check",
+        "percentage": 0,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.772Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 0,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.796Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 1,
+        "timestamp": "2026-12-10T10:23:58.799Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 1,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.834Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 1,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.862Z"
+      },
+      {
+        "type": "stage_passed",
+        "percentage": 1,
+        "timestamp": "2026-12-10T10:23:58.862Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 10,
+        "timestamp": "2026-12-10T10:23:58.865Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 10,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.904Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 10,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.930Z"
+      },
+      {
+        "type": "stage_passed",
+        "percentage": 10,
+        "timestamp": "2026-12-10T10:23:58.930Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 50,
+        "timestamp": "2026-12-10T10:23:58.936Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 50,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.961Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 50,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:58.979Z"
+      },
+      {
+        "type": "stage_passed",
+        "percentage": 50,
+        "timestamp": "2026-12-10T10:23:58.979Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 100,
+        "timestamp": "2026-12-10T10:23:58.982Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 100,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.002Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 100,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.023Z"
+      },
+      {
+        "type": "stage_passed",
+        "percentage": 100,
+        "timestamp": "2026-12-10T10:23:59.023Z"
+      },
+      {
+        "type": "completed",
+        "percentage": 100,
+        "timestamp": "2026-12-10T10:23:59.023Z"
+      }
+    ],
+    "observations": [
+      {
+        "percentage": 0,
+        "eligibleVisitors": 0
+      },
+      {
+        "percentage": 0,
+        "eligibleVisitors": 0
+      },
+      {
+        "percentage": 1,
+        "eligibleVisitors": 108
+      },
+      {
+        "percentage": 1,
+        "eligibleVisitors": 108
+      },
+      {
+        "percentage": 10,
+        "eligibleVisitors": 1023
+      },
+      {
+        "percentage": 10,
+        "eligibleVisitors": 1023
+      },
+      {
+        "percentage": 50,
+        "eligibleVisitors": 5042
+      },
+      {
+        "percentage": 50,
+        "eligibleVisitors": 5042
+      },
+      {
+        "percentage": 100,
+        "eligibleVisitors": 10000
+      },
+      {
+        "percentage": 100,
+        "eligibleVisitors": 10000
+      }
+    ],
+    "finalConfig": {
+      "schemaVersion": 1,
+      "releaseId": "discovery-guide-v1",
+      "feature": "discoveryGuide",
+      "percentage": 100
+    }
+  },
+  "unhealthy": {
+    "scenario": "HTTP 503 at 50%; automatic rollback to 0%",
+    "outcome": "rolled_back",
+    "events": [
+      {
+        "type": "health_check",
+        "percentage": 0,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.059Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 0,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.076Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 1,
+        "timestamp": "2026-12-10T10:23:59.079Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 1,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.098Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 1,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.116Z"
+      },
+      {
+        "type": "stage_passed",
+        "percentage": 1,
+        "timestamp": "2026-12-10T10:23:59.116Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 10,
+        "timestamp": "2026-12-10T10:23:59.119Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 10,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.140Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 10,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.157Z"
+      },
+      {
+        "type": "stage_passed",
+        "percentage": 10,
+        "timestamp": "2026-12-10T10:23:59.157Z"
+      },
+      {
+        "type": "stage_applied",
+        "percentage": 50,
+        "timestamp": "2026-12-10T10:23:59.160Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 50,
+        "sample": 1,
+        "health": {
+          "ok": false,
+          "status": 503
+        },
+        "timestamp": "2026-12-10T10:23:59.186Z"
+      },
+      {
+        "type": "rollback_started",
+        "reason": "Health gate failed at 50%",
+        "percentage": 0,
+        "timestamp": "2026-12-10T10:23:59.186Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 0,
+        "sample": 1,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.212Z"
+      },
+      {
+        "type": "health_check",
+        "percentage": 0,
+        "sample": 2,
+        "health": {
+          "ok": true,
+          "status": 200
+        },
+        "timestamp": "2026-12-10T10:23:59.228Z"
+      },
+      {
+        "type": "rollback_verified",
+        "percentage": 0,
+        "timestamp": "2026-12-10T10:23:59.228Z"
+      }
+    ],
+    "observations": [
+      {
+        "percentage": 0,
+        "eligibleVisitors": 0
+      },
+      {
+        "percentage": 0,
+        "eligibleVisitors": 0
+      },
+      {
+        "percentage": 1,
+        "eligibleVisitors": 108
+      },
+      {
+        "percentage": 1,
+        "eligibleVisitors": 108
+      },
+      {
+        "percentage": 10,
+        "eligibleVisitors": 1023
+      },
+      {
+        "percentage": 10,
+        "eligibleVisitors": 1023
+      },
+      {
+        "percentage": 50,
+        "eligibleVisitors": 5042
+      },
+      {
+        "percentage": 0,
+        "eligibleVisitors": 0
+      },
+      {
+        "percentage": 0,
+        "eligibleVisitors": 0
+      }
+    ],
+    "finalConfig": {
+      "schemaVersion": 1,
+      "releaseId": "discovery-guide-v1",
+      "feature": "discoveryGuide",
+      "percentage": 0
+    }
+  }
+}

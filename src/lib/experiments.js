@@ -1,14 +1,11 @@
 import { readSwitch } from './featureFlags.js';
+import { stableBucket } from './cohort.js';
 
 export const DISCOVERY_EXPERIMENT = 'discovery-cta-v1';
 
 // A versioned experiment salt and stable visitor ID keep allocation stable across reloads.
 export function experimentBucket(visitorId, experimentId = DISCOVERY_EXPERIMENT) {
-  let hash = 2166136261;
-  for (const character of `${experimentId}:${visitorId}`) {
-    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
-  }
-  return hash % 100;
+  return stableBucket(visitorId, experimentId);
 }
 
 export function assignDiscoveryVariant(visitorId, env = {}) {

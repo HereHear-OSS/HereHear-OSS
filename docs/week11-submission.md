@@ -6,7 +6,7 @@
 | 환경 변수·대상 사용자 기준 토글 | [환경 변수 예시](../.env.example), [사용자 타기팅 검증](../src/lib/features.unit.test.js) |
 | A/B 2개 variant 및 할당 일관성 | [할당 코드](../src/lib/experiments.js), [실제 화면](../src/components/common/DiscoveryGuide.jsx), [브라우저 검증](../tests/e2e/features.spec.js) |
 | 이벤트 추적·실험 로그 | [추적 코드](../src/lib/experimentEvents.js), [검증 로그](evidence/week11-experiment-log.json), [재현 스크립트](../scripts/verify-experiment.js) |
-| 롤아웃 설정 | [환경 변수 설정](../.env.example)과 아래 단계별 사용자 공개 절차 |
+| Canary 1% → 10% → 50% → 100% 및 자동 롤백 | [런타임 설정](../public/release-config.json), [제어 코드](../scripts/lib/canary-controller.js), [HTTP 검증 로그](evidence/week11-canary-log.json), [검증 워크플로](../.github/workflows/canary-verify.yml) |
 
 ## 기능 플래그 구현
 
@@ -53,12 +53,37 @@ Supabase 세션이 없는 브라우저의 ID는 개발자 도구에서 `localSto
 
 Vite 환경 변수는 **빌드 시점**에 반영됩니다. 로컬 `.env` 변경 후 개발 서버를 재시작하고,
 Vercel에서는 Preview/Production 각각의 환경 변수를 설정한 후 새로 배포해야 합니다.
-즉시 원격 토글 서비스나 실시간 설정 갱신 기능은 구현하지 않았습니다.
-기본 설정은 세 기능 전체 공개 및 A/B 활성화입니다.
+환경 변수 자체를 즉시 원격 변경하는 서비스는 아닙니다. 추가로 지도 안내에는 아래 런타임 Canary 설정을 적용했습니다.
+기본 설정은 세 기능 전체 공개, A/B 활성화, 지도 안내 Canary 100%입니다.
 
-선택 과제인 **1% → 10% → 50% → 100% Canary와 자동 롤백은 구현·검증하지 않았습니다.**
-이번 제출의 롤아웃 제어는 전역 스위치와 명시적 사용자 목록입니다.
-10주차의 생존 헬스체크 성공만으로 기능·실험의 정상 동작을 판정하거나 자동 롤백했다고 주장하지 않습니다.
+## Canary 롤아웃과 헬스체크 기반 자동 롤백
+
+지도 안내(`discoveryGuide`)에 고정 방문자 버킷을 적용하고 1% → 10% → 50% → 100%로 노출 대상을 확대합니다.
+앞 단계의 사용자는 다음 단계에도 포함되며, 환경 변수 OFF와 대상 사용자 제한은 Canary보다 우선합니다.
+[런타임 설정](../public/release-config.json)의 `percentage`를 앱이 5초마다 확인하고, 잘못된 설정·HTTP 오류·3초 타임아웃이면 안내를 숨깁니다.
+등록·저장 기능이나 A/B 할당은 별도로 유지합니다. 캐시와 SPA rewrite가 JSON 설정 응답을 가리지 않도록 Vercel/Nginx도 설정했습니다.
+
+[자동 제어 코드](../scripts/lib/canary-controller.js)는 명시적인 0% 기준 설정에서 시작해 각 단계에 설정을 적용하고 HTTP 헬스체크를 2회 수행합니다.
+정상일 때만 다음 비율로 진행하며, 실패하거나 요청이 예외를 반환하면 최초 0% 설정을 복원한 후 복구 헬스체크를 다시 수행합니다.
+설정 복원 또는 복구 검사에 실패하면 `rollback_failed`로 기록해 성공과 구분합니다.
+
+| 검증 시나리오 | 결과 |
+| --- | --- |
+| 정상 응답 | 1% → 10% → 50% → 100% 전 단계 완료 |
+| 50% 단계 HTTP 503 주입 | 1%·10% 통과 → 50% 실패 → 자동 0% 복원 → HTTP 200 복구 확인 |
+| 시작부터 비정상 | 변경 전 중단, 배포 설정 쓰기 없음 |
+| 요청 타임아웃 / 설정 복원 실패 / 복구 검사 실패 | 자동 복구 시도와 실패 상태 구분 테스트 통과 |
+| 브라우저 런타임 전환 | 새로고침 없이 100% → 0% 안내 숨김 → 100% 안내 복원 확인 |
+
+1만 합성 방문자 기준 노출 수는 1% 108명, 10% 1,023명, 50% 5,042명, 100% 10,000명이었습니다.
+비율은 해시 버킷 기준이며 표본 수가 각 목표 비율과 정확히 일치할 필요는 없습니다.
+[전체 HTTP 검증 로그](evidence/week11-canary-log.json) · [재현 스크립트](../scripts/verify-canary.js) · [상세 절차](canary-rollout.md)
+
+검증은 **CI/로컬의 격리 HTTP 환경과 합성 사용자** 대상으로 수행합니다. 실제 앱의 헬스체크 핸들러를 사용하고,
+50%부터 503을 반환하는 장애는 검증 서버에만 주입합니다. 실제 Vercel 운영 트래픽 분할·장애 주입·이전 배포 승격을 수행한 것은 아닙니다.
+이번 자동 롤백은 기능 설정을 0%로 복원하는 방식입니다. 운영의 Vercel 정적 설정 변경에는 새 배포가 필요하고,
+상시 자동 제어에는 별도 쓰기 가능한 설정 저장소와 제어 실행기가 필요합니다.
+생존 검사 2회를 사용한 빠른 시나리오 검증이며, 실사용 오류율·성능 기준의 장시간 관찰까지 구현한 것은 아닙니다.
 
 ## A/B 실험과 사용자 할당
 
@@ -104,13 +129,14 @@ JSON.parse(localStorage.getItem('herehear.experiment-events.v1') || '[]')
 | 항목 | 로컬 확인 결과 |
 | --- | --- |
 | Lint / Build | 통과 |
-| 단위 테스트 | 36개 통과, 기존 TODO 10개 · 신규 플래그/실험 테스트 12개 포함 |
-| 기본 환경 E2E | 2개 통과: 기존 내비게이션 흐름, A/B 두 variant 새로고침·이벤트 검증 |
+| 단위 테스트 | 38개 통과, 기존 TODO 10개 · 플래그/실험 12개와 Canary 2개 포함 |
+| Canary 제어기 테스트 | 5개 통과 · 시작 중단, 타임아웃, 복원/복구 실패 구분 |
+| 기능 E2E | 3개 통과: A/B 두 variant, 런타임 100→0→100 전환, 1% 타기팅·잘못된 설정 차단 |
 | 기능 OFF E2E | 1개 통과: 세 플래그 OFF의 링크 숨김·직접 접근 차단 |
 | 합성 실험 로그 | 1,000개 고정 ID의 반복 할당 일치, A 488 / B 512, 타기팅·노출 중복 제거 통과 |
 
-기본 환경 E2E의 skip 4개는 기존 미완성 흐름 3개와 OFF 전용 테스트 1개입니다.
-OFF 환경에서는 기본 A/B 테스트 1개를 건너뛰고 OFF 전용 검사를 실행했습니다.
+기능 E2E 기본 환경에서는 OFF 전용 테스트 1개를 건너뜁니다.
+OFF 환경에서는 기본 A/B·Canary 전용 테스트 3개를 건너뛰고 OFF 전용 검사를 실행합니다.
 skip/TODO는 성공 개수에 포함하지 않았습니다. 실제 운영 사용자 실험이나 통계적 유의성 검증은 수행하지 않았습니다.
 
 ## 검증 방법
@@ -120,6 +146,8 @@ npm run lint
 npm test
 npm run build
 node scripts/verify-experiment.js
+node --test tests/canary-controller.test.js
+node scripts/verify-canary.js
 npm run test:e2e -- tests/e2e/features.spec.js --reporter=list
 ```
 
