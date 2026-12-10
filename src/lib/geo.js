@@ -19,7 +19,10 @@ export function distanceMeters(a, b) {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
 }
 
-/** 반경(기본 2,000m) 이하를 포함하는지 */
+/** 반경(기본 2,000m) 이하를 포함하는지. 좌표가 잘못되면 반경 밖으로 처리한다. */
 export function isWithinRadius(a, b, radiusM = POLICY.RADIUS_M) {
+  const valid = (p) => p && typeof p.lat === 'number' && typeof p.lng === 'number'
+    && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
+  if (!valid(a) || !valid(b)) return false;
   return distanceMeters(a, b) <= radiusM;
 }
