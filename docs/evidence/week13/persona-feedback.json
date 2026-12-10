@@ -1,0 +1,76 @@
+{
+  "source": "LLM(Claude)이 각 페르소나 역할로 작성한 가상 피드백. 입력은 scenario-results.json 의 실제 실행 기록이며, 기록에 없는 화면은 언급하지 않도록 지시함.",
+  "prompt": "docs/evidence/week13/persona-prompt.md",
+  "feedback": [
+    {
+      "id": "P01", "name": "김하늘", "variant": "B", "taskSuccess": true, "satisfaction": 4, "wouldReturn": "yes",
+      "quote": "'이 장소에 첫 음악 남기기'를 보자마자 내가 여기 첫 번째라는 느낌이 들어서 바로 눌렀어요. 그런데 근처 발자국을 열어 보니 '상세 영역 (TODO)'만 있어서 누가 어떤 곡을 남겼는지는 몰랐어요.",
+      "painPoints": ["발자국 상세(곡·메시지)가 보이지 않음", "등록 후 지도로 돌아오기만 하고 완료 확인 표시가 없음"],
+      "ctaReaction": "B 문구가 '기록을 남긴다'는 동기를 자극함. A였다면 눌렀겠지만 덜 설렜을 것.",
+      "suggestion": "등록 완료 토스트와 방금 남긴 내 발자국 강조"
+    },
+    {
+      "id": "P02", "name": "박정우", "variant": "A", "taskSuccess": false, "satisfaction": 2, "wouldReturn": "maybe",
+      "quote": "아이랑 근처 음악을 들어보려고 눌렀는데 재생 버튼을 눌러도 아무 곡 정보가 없어요. 남기기보다 듣는 게 먼저인데 그게 안 되네요.",
+      "painPoints": ["바텀시트에 곡 제목·메시지가 없음", "재생 버튼이 동작하는지 알 수 없음"],
+      "ctaReaction": "A '음악 남기기'는 무난하지만 관심 밖. 문구보다 듣기 기능이 문제.",
+      "suggestion": "반경 안 발자국의 실제 곡 재생과 메시지 표시"
+    },
+    {
+      "id": "P03", "name": "이수아", "variant": "B", "taskSuccess": true, "satisfaction": 3, "wouldReturn": "yes",
+      "quote": "'첫 음악'이라고 해서 눌렀는데 지도에는 이미 근처 발자국이 있었고, 같은 곡은 '이미 등록된 노래입니다'라고만 나와요. 어디에 누가 남겼는지 알려주면 좋겠어요.",
+      "painPoints": ["중복 안내에 기존 발자국 위치·링크가 없음", "근처에 발자국이 있는데도 '첫 음악'이라는 문구가 사실과 다름"],
+      "ctaReaction": "B가 끌리긴 하지만 주변에 이미 음악이 있을 때는 과장으로 느껴짐.",
+      "suggestion": "중복이면 기존 발자국으로 이동하거나 비슷한 다른 곡 추천"
+    },
+    {
+      "id": "P04", "name": "최민석", "variant": "A", "taskSuccess": false, "satisfaction": 1, "wouldReturn": "no",
+      "quote": "회사 폰이라 위치 권한을 못 켜요. 그런데 안내 버튼은 그대로 있어서 눌렀더니 등록 버튼이 잠겨 있었어요. 처음부터 안 된다고 알려줬으면 했어요.",
+      "painPoints": ["위치 거부 상태에서도 CTA가 노출되어 막다른 길로 이동", "위치 없이 둘러볼 방법이 없음"],
+      "ctaReaction": "문구와 무관하게 실패. 위치가 없을 때는 CTA가 '위치 허용 방법'이어야 함.",
+      "suggestion": "위치 거부 시 CTA를 권한 안내로 바꾸고 지역 검색 둘러보기 제공"
+    },
+    {
+      "id": "P05", "name": "정예린", "variant": "B", "taskSuccess": false, "satisfaction": 2, "wouldReturn": "maybe",
+      "quote": "지도에 회색 발자국이 보여서 눌렀는데 '반경 2km 안에서만 확인할 수 있어요'만 떠요. 얼마나 더 가야 하는지 알려주면 걸어갈 텐데요.",
+      "painPoints": ["반경 밖 발자국까지의 거리·방향 정보 없음", "회색 마커의 의미를 누르기 전에는 모름"],
+      "ctaReaction": "B 문구는 괜찮았지만 이번 목적(듣기)과는 관계 없었음.",
+      "suggestion": "반경 밖 안내에 '여기서 2.2km · 약 170m 더 가면 열림' 표시"
+    },
+    {
+      "id": "P06", "name": "Tanaka Yuki", "variant": "A", "taskSuccess": false, "satisfaction": 2, "wouldReturn": "maybe",
+      "quote": "번역 앱으로 '음악 남기기'를 보니 'leave music'으로 나와서 음악을 그만둔다는 뜻인지 헷갈렸어요. 아이콘이나 영어가 있었으면 눌렀을 거예요.",
+      "painPoints": ["한국어 전용 UI", "'남기기'가 번역에서 '떠나다/그만두다'로 해석됨"],
+      "ctaReaction": "A·B 모두 한국어라 차이 거의 없음. B가 조금 더 길어 오히려 번역이 더 어색함.",
+      "suggestion": "브라우저 언어에 맞춘 영어/일본어 문구와 음표 아이콘"
+    },
+    {
+      "id": "P07", "name": "한도윤", "variant": "B", "taskSuccess": true, "satisfaction": 3, "wouldReturn": "yes",
+      "quote": "곡은 골랐는데 메시지를 안 쓰고 눌렀더니 '곡을 선택하고 메시지를 1~200자로' 하라고 나와서 곡 선택이 잘못된 줄 알았어요. 다시 쓰니 됐습니다.",
+      "painPoints": ["곡·메시지 오류가 한 문장으로 묶여 무엇이 문제인지 모호", "글자 수 표시가 없음"],
+      "ctaReaction": "'첫 음악'이라는 말이 기념이 되는 느낌이라 좋았음.",
+      "suggestion": "칸별 오류 안내와 남은 글자 수 표시"
+    },
+    {
+      "id": "P08", "name": "오세린", "variant": "A", "taskSuccess": false, "satisfaction": 2, "wouldReturn": "no",
+      "quote": "지도에 발자국이 하나도 없으니 이게 어떤 서비스인지 감이 안 와요. 그리고 내 정확한 위치가 다른 사람에게 보이는지 설명이 없어서 남기기 망설여졌어요.",
+      "painPoints": ["빈 지도에서 서비스 가치를 보여주는 예시가 없음 (콜드 스타트)", "위치·메시지가 어디까지 공개되는지 고지 없음"],
+      "ctaReaction": "문구보다 신뢰 문제. 어떤 문구든 누르지 않았을 것.",
+      "suggestion": "저장·공개 범위 안내와 빈 지도일 때 다른 지역 인기 발자국 미리보기"
+    },
+    {
+      "id": "P09", "name": "강태호", "variant": "A", "taskSuccess": true, "satisfaction": 4, "wouldReturn": "yes",
+      "quote": "다리 밑에서 등록하다 '네트워크 연결을 확인'이 떴는데, 입력한 게 그대로 남아 있어서 다시 누르기만 하면 됐어요. 매일 남기니까 '첫 음악' 같은 말은 저한텐 안 맞아요.",
+      "painPoints": ["오프라인일 때 자동 재시도가 없음"],
+      "ctaReaction": "A가 짧고 반복 사용에 맞음. B는 처음 온 사람용 문구.",
+      "suggestion": "연결이 돌아오면 자동 등록되는 대기열"
+    },
+    {
+      "id": "P10", "name": "윤지민", "variant": "B", "taskSuccess": true, "satisfaction": 2, "wouldReturn": "maybe",
+      "quote": "안내 링크는 이름이 읽혀서 등록까지는 갔지만, 지도 발자국은 스크린리더가 아무 이름도 읽지 않아 발견 기능은 못 썼어요. 곡 선택 상자와 메시지 칸도 레이블 없이 읽혔어요.",
+      "painPoints": ["지도 발자국 마커에 접근 가능한 이름 없음", "select·textarea에 레이블 없음 (placeholder만 존재)"],
+      "ctaReaction": "B 문구가 링크 이름으로 읽혀 목적이 분명했음.",
+      "suggestion": "마커 aria-label(곡·거리·반경 안/밖)과 폼 레이블 연결"
+    }
+  ]
+}

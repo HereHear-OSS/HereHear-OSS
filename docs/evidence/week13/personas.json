@@ -1,0 +1,80 @@
+{
+  "source": "LLM(Claude)이 생성한 가상 사용자 페르소나. 실제 사람이 아니며, 이름·배경은 모두 허구입니다.",
+  "generation": {
+    "prompt": "docs/evidence/week13/persona-prompt.md",
+    "method": "서비스 설명·핵심 흐름·타깃 사용자를 입력하고, 연령·여행 방식·기기·음악 취향·개인정보 태도·접근성 요구가 서로 겹치지 않는 10명을 요청",
+    "trafficShareNote": "trafficShare 와 behavior 확률은 각 페르소나 피드백에서 진술한 의향을 수치로 옮긴 가정값이며 2주 시뮬레이션의 입력으로만 쓰입니다."
+  },
+  "personas": [
+    {
+      "id": "P01", "name": "김하늘", "age": 24, "role": "첫 해외·국내 배낭여행 중인 대학생",
+      "context": "혼자 여행, 최신 안드로이드폰, 인스타그램 기록 습관, 낯선 곳에서 '흔적 남기기'를 좋아함",
+      "goal": "지금 있는 장소에 여행 플레이리스트의 한 곡을 남긴다",
+      "scenario": { "variant": "B", "location": "ok", "markers": "near", "openMarker": "near", "clickCta": true, "registerAttempts": ["success"], "message": "첫 혼자 여행, 시청 앞에서" },
+      "trafficShare": 0.16, "behavior": { "clickA": 0.34, "clickB": 0.46, "registerAfterClick": 0.62 }
+    },
+    {
+      "id": "P02", "name": "박정우", "age": 43, "role": "주말 가족여행을 다니는 회사원 아빠",
+      "context": "아이 둘과 이동, 짧은 대기 시간에만 폰 확인, 중급 사양 폰",
+      "goal": "근처에 남겨진 음악을 아이와 함께 들어본다 (등록은 관심 낮음)",
+      "scenario": { "variant": "A", "location": "ok", "markers": "near", "openMarker": "near", "clickCta": false, "registerAttempts": [] },
+      "trafficShare": 0.12, "behavior": { "clickA": 0.12, "clickB": 0.15, "registerAfterClick": 0.45 }
+    },
+    {
+      "id": "P03", "name": "이수아", "age": 21, "role": "인디 음악 공연을 찾아다니는 음대생",
+      "context": "음악 취향이 확고, 같은 곡이 이미 있으면 다른 곡으로 바꿀 의향 있음",
+      "goal": "공연장 근처에 좋아하는 곡을 남긴다",
+      "scenario": { "variant": "B", "location": "ok", "markers": "near", "clickCta": true, "registerAttempts": ["DUPLICATE_SONG", "success"], "message": "공연 끝나고 걷던 길", "retrySong": "song-002" },
+      "trafficShare": 0.11, "behavior": { "clickA": 0.38, "clickB": 0.47, "registerAfterClick": 0.55 }
+    },
+    {
+      "id": "P04", "name": "최민석", "age": 36, "role": "출장이 잦은 영업직 직장인",
+      "context": "회사 보안 정책 때문에 브라우저 위치 권한을 기본 거부",
+      "goal": "출장지에서 무엇이 있는지 가볍게 둘러본다",
+      "scenario": { "variant": "A", "location": "denied", "markers": "near", "clickCta": true, "registerAttempts": [] },
+      "trafficShare": 0.09, "behavior": { "clickA": 0.14, "clickB": 0.17, "registerAfterClick": 0.1 }
+    },
+    {
+      "id": "P05", "name": "정예린", "age": 29, "role": "풍경 사진을 찍는 프리랜서 사진작가",
+      "context": "도심 외곽에서 촬영, 마커가 멀리 보이면 일단 눌러봄",
+      "goal": "지도에 보이는 다른 사람의 음악을 열어본다",
+      "scenario": { "variant": "B", "location": "ok", "markers": "far", "openMarker": "far", "clickCta": false, "registerAttempts": [] },
+      "trafficShare": 0.08, "behavior": { "clickA": 0.18, "clickB": 0.24, "registerAfterClick": 0.5 }
+    },
+    {
+      "id": "P06", "name": "Tanaka Yuki", "age": 32, "role": "서울을 여행 중인 일본인 관광객",
+      "context": "한국어는 간단한 단어만 이해, 번역 앱을 병행",
+      "goal": "여행 기념으로 음악을 남기고 싶지만 버튼 의미를 확신하지 못함",
+      "scenario": { "variant": "A", "location": "ok", "markers": "near", "clickCta": false, "registerAttempts": [] },
+      "trafficShare": 0.07, "behavior": { "clickA": 0.08, "clickB": 0.09, "registerAfterClick": 0.35 }
+    },
+    {
+      "id": "P07", "name": "한도윤", "age": 64, "role": "은퇴 후 국내 여행을 다니는 시니어",
+      "context": "큰 글씨 선호, 입력 규칙을 잘 읽지 않고 바로 버튼을 누름",
+      "goal": "추억의 곡을 여행지에 남긴다",
+      "scenario": { "variant": "B", "location": "ok", "markers": "near", "clickCta": true, "registerAttempts": ["success"], "message": "", "retryMessage": "아내와 처음 온 곳" },
+      "trafficShare": 0.08, "behavior": { "clickA": 0.16, "clickB": 0.27, "registerAfterClick": 0.48 }
+    },
+    {
+      "id": "P08", "name": "오세린", "age": 27, "role": "개인정보에 민감한 UX 디자이너",
+      "context": "위치 기록이 남는 서비스에 거부감, 처음 가 본 동네라 지도에 발자국이 없음",
+      "goal": "서비스가 무엇을 저장하는지 먼저 확인한다",
+      "scenario": { "variant": "A", "location": "ok", "markers": "none", "clickCta": false, "registerAttempts": [] },
+      "trafficShare": 0.09, "behavior": { "clickA": 0.1, "clickB": 0.1, "registerAfterClick": 0.3 }
+    },
+    {
+      "id": "P09", "name": "강태호", "age": 31, "role": "한강 러닝 코스를 매일 뛰는 동네 주민",
+      "context": "지하 구간·한강 다리 아래에서 네트워크가 자주 끊김",
+      "goal": "러닝 코스에 매일 다른 곡을 남긴다",
+      "scenario": { "variant": "A", "location": "ok", "markers": "near", "clickCta": true, "registerAttempts": ["network", "success"], "message": "오늘의 러닝 BGM" },
+      "trafficShare": 0.1, "behavior": { "clickA": 0.3, "clickB": 0.33, "registerAfterClick": 0.58 }
+    },
+    {
+      "id": "P10", "name": "윤지민", "age": 26, "role": "스크린리더(TalkBack)를 쓰는 저시력 대학원생",
+      "context": "지도를 시각적으로 보기 어려워 링크·폼 레이블에 의존",
+      "goal": "스크린리더만으로 음악을 남긴다",
+      "scenario": { "variant": "B", "location": "ok", "markers": "near", "clickCta": true, "registerAttempts": ["success"], "message": "학교 앞 카페 거리", "accessibilityAudit": true },
+      "trafficShare": 0.1, "behavior": { "clickA": 0.2, "clickB": 0.29, "registerAfterClick": 0.4 }
+    }
+  ]
+}
