@@ -154,6 +154,8 @@ p=0.0043로 이미 유의했지만 판정은 **계속 관찰**(운영 7일 < 14�
 | 지표 수집 (Actions) | [주간 리포트 워크플로](../.github/workflows/experiment-report.yml)가 지표 계산 단위 테스트를 먼저 통과시킨 뒤 이벤트 로그를 앱과 같은 코드로 집계 |
 | 주간 리포팅 (Actions) | 매주 월요일 09:00(KST) 또는 수동 실행 → Job Summary 표, `experiment-report` 아티팩트(JSON·MD), `[실험 리포트]` 이슈 자동 생성 |
 | 시나리오 평가 (CI) | 페르소나 시나리오 러너는 기존 CI의 Playwright `mocked-backend` 프로젝트에 포함되어 PR마다 실행 |
+| 실행 증빙: 14일 전체 | [Actions 실행 #1](https://github.com/HereHear-OSS/HereHear-OSS/actions/runs/48605873789) → [리포트 이슈 #42](https://github.com/HereHear-OSS/HereHear-OSS/issues/42) · 판정 **Persevere, B 채택** |
+| 실행 증빙: 1주차 (~12-02) | [Actions 실행 #2](https://github.com/HereHear-OSS/HereHear-OSS/actions/runs/48606051334) → [리포트 이슈 #43](https://github.com/HereHear-OSS/HereHear-OSS/issues/43) · 판정 **계속 관찰** (7일 < 14일, 사전 규칙으로 조기 결정 방지) |
 
 수동 실행 시 `events`, `from`, `to` 입력으로 실제 브라우저에서 내보낸 로그나 특정 주간만 집계할 수 있습니다.
 
