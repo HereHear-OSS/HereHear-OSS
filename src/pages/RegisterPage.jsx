@@ -1,19 +1,20 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import RegisterForm from '../components/register/RegisterForm';
 import LocationStatus from '../components/common/LocationStatus';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { checkPositionUsable } from '../lib/location';
 import { createFootprint } from '../services/footprintService';
-import { ERROR_CODES } from '../constants/errors';
+import { toErrorCode } from '../lib/appError';
 import { useFeatures } from '../components/common/FeatureProvider';
 
 /**
  * 등록 화면: 현재 GPS 위치로만 등록한다 (지도에서 임의 위치 지정 불가).
- * TODO(7주): 등록 성공 후 지도 화면으로 이동/반영
- * TODO(8주): 서버 중복 에러 → DUPLICATE_SONG 표시
+ * 등록에 성공하면 지도 화면으로 이동하고, 실패하면 원인(중복·반경·네트워크 등)을 안내한다.
  */
 export default function RegisterPage() {
   const { flags } = useFeatures();
+  const navigate = useNavigate();
   const { position, status, errorCode } = useGeolocation();
   const [submitErrorCode, setSubmitErrorCode] = useState(null);
   const usable = checkPositionUsable(position);
@@ -27,10 +28,9 @@ export default function RegisterPage() {
     try {
       await createFootprint({ songId, message, position });
       setSubmitErrorCode(null);
-      // TODO: 성공 처리
-    } catch {
-      // TODO(8주): 에러를 분석해서 DUPLICATE_SONG / NETWORK 등으로 변환
-      setSubmitErrorCode(ERROR_CODES.UNKNOWN);
+      navigate('/');
+    } catch (error) {
+      setSubmitErrorCode(toErrorCode(error));
     }
   }
 
