@@ -20,8 +20,13 @@ describe('distanceMeters', () => {
     expect(seoul).toBeCloseTo(equator * Math.cos((37.5 * Math.PI) / 180), -1);
   });
 
-  test('서울시청–부산역은 약 325km', () => {
-    expect(distanceMeters(SEOUL_CITY_HALL, BUSAN_STATION) / 1000).toBeCloseTo(325, 0);
+  test('서울시청–부산역 거리는 독립적인 평면 근사값과 0.5% 이내로 일치한다', () => {
+    // 등장방형 근사: 위도 2.4514° ≈ 272.6km, 경도 2.0642° × cos(36.34°) ≈ 184.9km → 약 329.4km
+    const meanLat = ((SEOUL_CITY_HALL.lat + BUSAN_STATION.lat) / 2) * (Math.PI / 180);
+    const dy = (SEOUL_CITY_HALL.lat - BUSAN_STATION.lat) * 111_195;
+    const dx = (SEOUL_CITY_HALL.lng - BUSAN_STATION.lng) * 111_195 * Math.cos(meanLat);
+    const approx = Math.hypot(dx, dy);
+    expect(Math.abs(distanceMeters(SEOUL_CITY_HALL, BUSAN_STATION) - approx) / approx).toBeLessThan(0.005);
   });
 
   test('출발지와 도착지를 바꿔도 거리가 같다', () => {
