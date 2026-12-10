@@ -14,3 +14,4 @@ HereHear의 중요한 기술 결정을 기록합니다.
 | 번호 | 제목 | 상태 |
 |---|---|---|
 | [0001](0001-use-supabase-as-backend.md) | 백엔드로 Supabase를 사용한다 | 승인 |
+| [0002](0002-persevere-discovery-cta-b.md) | 13주차 실험 결과: Persevere, 지도 안내 CTA B 채택 | 승인 |
