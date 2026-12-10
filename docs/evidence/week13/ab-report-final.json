@@ -1,0 +1,233 @@
+{
+  "experiment": "discovery-cta-v1",
+  "generatedAt": "2026-12-10T17:10:18.620Z",
+  "period": {
+    "start": "2026-11-26",
+    "end": "2026-12-09",
+    "days": 14
+  },
+  "summary": {
+    "A": {
+      "exposures": 1314,
+      "clicks": 304,
+      "registrations": 140,
+      "ctr": 0.2314,
+      "registrationRate": 0.1065,
+      "clickToRegister": 0.4605
+    },
+    "B": {
+      "exposures": 1344,
+      "clicks": 413,
+      "registrations": 214,
+      "ctr": 0.3073,
+      "registrationRate": 0.1592,
+      "clickToRegister": 0.5182
+    }
+  },
+  "secondary": {
+    "metric": "ctr",
+    "absoluteUplift": 0.0759,
+    "relativeUplift": 0.328,
+    "z": 4.4102,
+    "pValue": 0
+  },
+  "decision": {
+    "decision": "persevere",
+    "winner": "B",
+    "primary": {
+      "metric": "registrationRate",
+      "absoluteUplift": 0.0527,
+      "relativeUplift": 0.4948,
+      "z": 3.9966,
+      "pValue": 0.0001
+    },
+    "reasons": [
+      "p=0.0001 < 0.05, 상대 개선 0.4948"
+    ]
+  },
+  "daily": [
+    {
+      "date": "2026-11-26",
+      "A": {
+        "exposure": 84,
+        "cta_click": 20,
+        "register_success": 8
+      },
+      "B": {
+        "exposure": 89,
+        "cta_click": 19,
+        "register_success": 13
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "A": {
+        "exposure": 76,
+        "cta_click": 21,
+        "register_success": 13
+      },
+      "B": {
+        "exposure": 94,
+        "cta_click": 30,
+        "register_success": 14
+      }
+    },
+    {
+      "date": "2026-11-28",
+      "A": {
+        "exposure": 131,
+        "cta_click": 32,
+        "register_success": 13
+      },
+      "B": {
+        "exposure": 128,
+        "cta_click": 46,
+        "register_success": 28
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "A": {
+        "exposure": 120,
+        "cta_click": 31,
+        "register_success": 14
+      },
+      "B": {
+        "exposure": 107,
+        "cta_click": 49,
+        "register_success": 25
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "A": {
+        "exposure": 71,
+        "cta_click": 11,
+        "register_success": 4
+      },
+      "B": {
+        "exposure": 75,
+        "cta_click": 30,
+        "register_success": 16
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "A": {
+        "exposure": 84,
+        "cta_click": 23,
+        "register_success": 11
+      },
+      "B": {
+        "exposure": 81,
+        "cta_click": 24,
+        "register_success": 11
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "A": {
+        "exposure": 89,
+        "cta_click": 22,
+        "register_success": 11
+      },
+      "B": {
+        "exposure": 96,
+        "cta_click": 22,
+        "register_success": 10
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "A": {
+        "exposure": 86,
+        "cta_click": 25,
+        "register_success": 6
+      },
+      "B": {
+        "exposure": 88,
+        "cta_click": 30,
+        "register_success": 12
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "A": {
+        "exposure": 79,
+        "cta_click": 21,
+        "register_success": 9
+      },
+      "B": {
+        "exposure": 79,
+        "cta_click": 32,
+        "register_success": 19
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "A": {
+        "exposure": 112,
+        "cta_click": 22,
+        "register_success": 12
+      },
+      "B": {
+        "exposure": 116,
+        "cta_click": 29,
+        "register_success": 16
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "A": {
+        "exposure": 114,
+        "cta_click": 26,
+        "register_success": 16
+      },
+      "B": {
+        "exposure": 135,
+        "cta_click": 42,
+        "register_success": 19
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "A": {
+        "exposure": 80,
+        "cta_click": 18,
+        "register_success": 9
+      },
+      "B": {
+        "exposure": 79,
+        "cta_click": 29,
+        "register_success": 18
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "A": {
+        "exposure": 96,
+        "cta_click": 25,
+        "register_success": 9
+      },
+      "B": {
+        "exposure": 89,
+        "cta_click": 28,
+        "register_success": 9
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "A": {
+        "exposure": 92,
+        "cta_click": 17,
+        "register_success": 8
+      },
+      "B": {
+        "exposure": 88,
+        "cta_click": 31,
+        "register_success": 16
+      }
+    }
+  ],
+  "source": "synthetic simulation; not real user data"
+}
