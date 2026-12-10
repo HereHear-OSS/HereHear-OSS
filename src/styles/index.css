@@ -16,10 +16,11 @@ body { font-family: system-ui, -apple-system, 'Noto Sans KR', sans-serif; color:
 
 /* 페이지 */
 .page { padding: 16px; }
-.page-map { padding: 0; height: 100%; position: relative; }
+.page-map { padding: 0; height: 100%; position: relative; display: flex; flex-direction: column; overflow: hidden; }
 
 /* 지도 */
 .map-view { width: 100%; height: 100%; }
+.page-map .map-view { flex: 1; min-height: 0; }
 
 /* 하단 내비게이션 */
 .bottom-nav { display: flex; height: var(--nav-height); border-top: 1px solid #e5e7eb; background: #fff; }
@@ -40,6 +41,6 @@ body { font-family: system-ui, -apple-system, 'Noto Sans KR', sans-serif; color:
 
 .saved-list { list-style: none; margin: 0; padding: 0; }
 
-.discovery-guide { position: absolute; top: 64px; left: 16px; right: 16px; z-index: 1000; padding: 12px 16px; border-radius: 12px; background: #fff; box-shadow: 0 2px 12px #0002; }
+.discovery-guide { flex-shrink: 0; margin: 0 16px 12px; padding: 12px 16px; border-radius: 12px; background: #fff; box-shadow: 0 2px 12px #0002; }
 .discovery-guide p { margin: 0 0 8px; }
 .discovery-guide a { color: var(--color-primary); font-weight: 700; }
