@@ -25,6 +25,17 @@ export function useAudioPlayer(canPlay) {
       stop();
       const audio = new Audio(url);
       audioRef.current = audio;
+      audio.addEventListener('ended', () => {
+        if (audioRef.current !== audio) return;
+        audioRef.current = null;
+        setPlayingUrl(null);
+      });
+      audio.addEventListener('error', () => {
+        if (audioRef.current !== audio) return;
+        audioRef.current = null;
+        setPlayingUrl(null);
+        setErrorCode(ERROR_CODES.AUDIO_FAILED);
+      });
       try {
         await audio.play();
         setPlayingUrl(url);
