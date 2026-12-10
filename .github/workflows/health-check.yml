@@ -2,17 +2,72 @@ name: Health Check
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      service_url:
+        description: '검사할 배포 URL (비우면 운영 URL)'
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths: ['api/health.js', '.github/workflows/health-check.yml']
+  pull_request:
+    branches: [main]
+    paths: ['api/health.js', 'tests/health.test.js', '.github/workflows/health-check.yml']
+
+permissions:
+  contents: read
 
 jobs:
-  health-check:
+  endpoint-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Service
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/health.test.js
+
+  monitor:
+    if: github.event_name != 'pull_request'
+    needs: endpoint-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SERVICE_URL: ${{ inputs.service_url || vars.SERVICE_URL || 'https://herehear-oss.vercel.app' }}
+    steps:
+      - name: Check frontend and serverless function
+        shell: bash
         run: |
-          if ! curl -fL --max-time 15 https://here-hear-ot16p8c0o-tangtangcucu.vercel.app/; then
-            echo "Service is down!"
-          else
-            echo "Service is healthy!"
-          fi
+          set -euo pipefail
+          base="${SERVICE_URL%/}"
+          fetch_200() {
+            local code
+            code=$(curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 10 \
+              --max-time 15 --write-out '%{http_code}' "$1" -o "$2")
+            if [[ "$code" != 200 ]]; then
+              echo "::error::Expected HTTP 200, got $code from $1. Preview may require Vercel authentication."
+              return 1
+            fi
+          }
+          fetch_200 "$base/api/health" health.json
+          python3 - <<'PY'
+          import json
+          from datetime import datetime
+          with open('health.json') as source:
+              data = json.load(source)
+          assert data.get('status') == 'ok', 'Unhealthy function response'
+          assert data.get('service') == 'herehear', 'Unexpected service'
+          datetime.fromisoformat(data['timestamp'].replace('Z', '+00:00'))
+          PY
+          fetch_200 "$base/" index.html
+          grep -q 'id="root"' index.html
+          fetch_200 "$base/saved" saved.html
+          grep -q 'id="root"' saved.html
+          printf '### Healthy\n\nFrontend, /saved and serverless endpoint passed: %s\n' "$base" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record failure
+        if: failure()
+        run: |
+          echo '::error::Health check failed. Inspect failed step and Vercel runtime logs.'
+          echo '### Unhealthy — inspect failed step and Vercel runtime logs.' >> "$GITHUB_STEP_SUMMARY"
