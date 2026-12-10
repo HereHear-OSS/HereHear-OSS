@@ -1,18 +1,22 @@
 import { POLICY } from '../constants/policy';
 
+/** 평균 지구 반지름(IUGG). PostGIS geography 거리와 0.5% 이내로 일치한다. */
+export const EARTH_RADIUS_M = 6_371_008.8;
+
+const toRadians = (degrees) => (degrees * Math.PI) / 180;
+
 /**
- * 두 좌표 사이의 거리(미터). Haversine 공식.
+ * 두 좌표 사이의 대원 거리(미터). Haversine 공식.
  * @param {{lat:number,lng:number}} a
  * @param {{lat:number,lng:number}} b
  * @returns {number}
  */
 export function distanceMeters(a, b) {
-  const R = 6371008.8;
-  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
-  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const dLat = toRadians(b.lat - a.lat);
+  const dLng = toRadians(b.lng - a.lng);
   const h = Math.sin(dLat / 2) ** 2
-    + Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+    + Math.cos(toRadians(a.lat)) * Math.cos(toRadians(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
 }
 
 /** 반경(기본 2,000m) 이하를 포함하는지 */
