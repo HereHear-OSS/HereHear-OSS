@@ -1,0 +1,55 @@
+name: 실험 가설 (Lean Startup)
+description: Build-Measure-Learn 실험 백로그에 가설을 추가합니다.
+title: "[실험] "
+labels: ["experiment", "experiment: backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        하나의 이슈에는 하나의 가설만 적습니다. 판정 기준은 **실험 시작 전에** 확정하고, 결과를 본 뒤 바꾸지 않습니다.
+        진행 상태는 라벨 `experiment: backlog` → `experiment: running` → `experiment: done` 으로 옮깁니다.
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: 가설
+      description: "[대상]에게 [변경]을 하면 [지표]가 [방향]으로 변할 것이다. 근거는 [관찰]."
+      placeholder: 처음 방문한 여행자에게 '이 장소에 첫 음악 남기기' 문구를 보여주면 등록 전환율이 10% 이상 오른다. 근거는 P01·P07 피드백.
+    validations:
+      required: true
+  - type: input
+    id: flag
+    attributes:
+      label: Feature Flag / 실험 ID
+      placeholder: VITE_EXPERIMENT_DISCOVERY_ENABLED / discovery-cta-v1
+    validations:
+      required: true
+  - type: input
+    id: metric
+    attributes:
+      label: 핵심 지표와 보조·가드레일 지표
+      placeholder: "핵심: 등록 전환율(register_success/exposure) · 보조: CTR · 가드레일: 등록 오류율"
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: 판정 기준 (사전 등록)
+      value: |
+        - 기간: 14일 이상, variant 별 노출 200명 이상
+        - Persevere: p < 0.05 이고 상대 개선 10% 이상
+        - Pivot: 더 나은 variant 도 등록 전환율 5% 미만
+        - 그 외: 계속 관찰
+    validations:
+      required: true
+  - type: dropdown
+    id: ice
+    attributes:
+      label: ICE 우선순위 (Impact × Confidence × Ease, 각 1~5)
+      options: ["높음 (60 이상)", "중간 (27~59)", "낮음 (26 이하)"]
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 근거 (페르소나 피드백·시나리오 결과 링크)
+      placeholder: docs/evidence/week13/persona-feedback.json P03

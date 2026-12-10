@@ -1,0 +1,79 @@
+name: Experiment Weekly Report
+
+# 13주차: A/B 실험 지표를 매주 자동 집계하고 결과를 이슈로 남긴다.
+# - 집계·판정 로직은 앱과 같은 src/lib/experimentMetrics.js 를 사용한다.
+# - 운영 이벤트 수집 저장소가 없으므로 기본 입력은 재현 가능한 합성 로그(docs/evidence/week13/ab-events.json)다.
+#   브라우저에서 내보낸 실제 로그 경로를 events 입력으로 주면 같은 방식으로 집계한다.
+on:
+  schedule:
+    - cron: '0 0 * * 1' # UTC 월요일 00:00 = KST 월요일 09:00
+  workflow_dispatch:
+    inputs:
+      events:
+        description: 집계할 이벤트 로그(JSON) 경로
+        default: docs/evidence/week13/ab-events.json
+      from:
+        description: 시작일(YYYY-MM-DD, 비우면 전체)
+        default: ''
+      to:
+        description: 종료일(YYYY-MM-DD, 비우면 전체)
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up project
+        uses: ./.github/actions/setup-project
+        with:
+          node-version: '24'
+
+      - name: Verify metric calculations
+        run: npx vitest run src/lib/experimentMetrics.test.js
+
+      - name: Build A/B report
+        env:
+          EVENTS: ${{ inputs.events || 'docs/evidence/week13/ab-events.json' }}
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          args=("$EVENTS" --out experiment-report)
+          [ -n "$FROM" ] && args+=(--from "$FROM")
+          [ -n "$TO" ] && args+=(--to "$TO")
+          node scripts/experiment-report.js "${args[@]}"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment-report
+          path: experiment-report.*
+          retention-days: 30
+
+      - name: Post weekly issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('experiment-report.json', 'utf8'));
+            const body = fs.readFileSync('experiment-report.md', 'utf8')
+              + `\n\n[실행 기록](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
+            const day = new Date().toISOString().slice(0, 10);
+            const labels = ['experiment', 'experiment-report'];
+            for (const name of labels) {
+              await github.rest.issues.getLabel({ ...context.repo, name }).catch(() =>
+                github.rest.issues.createLabel({ ...context.repo, name, color: 'a855f7' }));
+            }
+            const { data: issue } = await github.rest.issues.create({
+              ...context.repo,
+              title: `[실험 리포트] ${report.experiment} · ${day} · ${report.decision.decision}`,
+              body,
+              labels,
+            });
+            core.notice(`Created ${issue.html_url}`);
