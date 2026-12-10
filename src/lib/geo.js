@@ -19,10 +19,15 @@ export function distanceMeters(a, b) {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(h));
 }
 
-/** 반경(기본 2,000m) 이하를 포함하는지. 좌표가 잘못되면 반경 밖으로 처리한다. */
+/** 위도 ±90°, 경도 ±180° 범위의 유한한 숫자 좌표인지 */
+export function isValidCoordinate(point) {
+  return Boolean(point)
+    && Number.isFinite(point.lat) && Math.abs(point.lat) <= 90
+    && Number.isFinite(point.lng) && Math.abs(point.lng) <= 180;
+}
+
+/** 반경(기본 2,000m) 이하를 포함하는지. 좌표가 잘못되면 안전하게 반경 밖으로 처리한다. */
 export function isWithinRadius(a, b, radiusM = POLICY.RADIUS_M) {
-  const valid = (p) => p && typeof p.lat === 'number' && typeof p.lng === 'number'
-    && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180;
-  if (!valid(a) || !valid(b)) return false;
+  if (!isValidCoordinate(a) || !isValidCoordinate(b)) return false;
   return distanceMeters(a, b) <= radiusM;
 }

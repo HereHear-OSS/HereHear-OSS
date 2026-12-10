@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { EARTH_RADIUS_M, distanceMeters, isWithinRadius } from './geo';
+import { EARTH_RADIUS_M, distanceMeters, isValidCoordinate, isWithinRadius } from './geo';
 
 // 6주차 TODO → 12주차 TDD 사이클 1: 두 좌표 사이 거리(Haversine)
 const SEOUL_CITY_HALL = { lat: 37.5665, lng: 126.978 };
@@ -73,5 +73,16 @@ describe('isWithinRadius', () => {
   ])('%s이면 예외 없이 반경 밖으로 처리한다', (_label, a, b) => {
     expect(() => isWithinRadius(a, b)).not.toThrow();
     expect(isWithinRadius(a, b)).toBe(false);
+  });
+});
+
+describe('isValidCoordinate', () => {
+  test('경계값 ±90°, ±180°는 유효하다', () => {
+    expect(isValidCoordinate({ lat: 90, lng: 180 })).toBe(true);
+    expect(isValidCoordinate({ lat: -90, lng: -180 })).toBe(true);
+  });
+
+  test.each([null, {}, { lat: Infinity, lng: 0 }, { lat: 0, lng: '1' }])('%o는 유효하지 않다', (point) => {
+    expect(isValidCoordinate(point)).toBe(false);
   });
 });
