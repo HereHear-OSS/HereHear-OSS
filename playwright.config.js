@@ -37,12 +37,12 @@ export default defineConfig({
   projects: [
     {
       name: 'offline',
-      testIgnore: ['**/discovery.spec.js', '**/*.demo.spec.js'],
+      testIgnore: ['**/discovery.spec.js', '**/personas.spec.js', '**/*.demo.spec.js'],
       use: { baseURL: `http://127.0.0.1:${OFFLINE_PORT}` },
     },
     {
       name: 'mocked-backend',
-      testMatch: ['**/discovery.spec.js', '**/*.demo.spec.js'],
+      testMatch: ['**/discovery.spec.js', '**/personas.spec.js', '**/*.demo.spec.js'],
       use: { baseURL: `http://127.0.0.1:${MOCKED_BACKEND_PORT}` },
     },
   ],

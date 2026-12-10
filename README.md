@@ -120,6 +120,7 @@ Production과 Preview 환경에 각각 등록합니다. 로컬 `.env` 파일은 
 ## 기능 플래그와 A/B 실험
 
 기능 플래그 3개와 A/B 실험의 설정·검증 로그는 [11주차 제출 문서](docs/week11-submission.md)를 참고하세요.
+Lean Startup 실험 운영(페르소나 피드백·2주 A/B·Pivot/Persevere 결정)은 [13주차 제출 문서](docs/week13-submission.md)와 [실험 백로그](docs/experiments/README.md)를 참고하세요.
 
 ## 폴더 구조
 

@@ -1,0 +1,581 @@
+{
+  "source": "Playwright 로 실제 앱(모의 Supabase 응답)에서 실행한 페르소나 시나리오 결과",
+  "generatedAt": "2026-12-10T17:10:58.919Z",
+  "summary": {
+    "personas": 10,
+    "scenariosCompleted": 10,
+    "registered": 5,
+    "ctaClicked": 6,
+    "accessibilityChecksFailed": [
+      "지도 발자국 마커의 접근 가능한 이름",
+      "select 레이블 연결",
+      "textarea 레이블 연결"
+    ]
+  },
+  "results": [
+    {
+      "id": "P01",
+      "name": "김하늘",
+      "variant": "B",
+      "scenario": {
+        "variant": "B",
+        "location": "ok",
+        "markers": "near",
+        "openMarker": "near",
+        "clickCta": true,
+        "registerAttempts": [
+          "success"
+        ],
+        "message": "첫 혼자 여행, 시청 앞에서"
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        },
+        {
+          "name": "반경 안 발자국 열기",
+          "ok": true
+        },
+        {
+          "name": "CTA 클릭 → 등록 화면",
+          "ok": true
+        },
+        {
+          "name": "곡 선택·메시지 입력·등록",
+          "ok": true
+        },
+        {
+          "name": "등록 성공 후 지도 복귀",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"이 장소에 첫 음악 남기기\"",
+        "visible footprints: 1",
+        "sheet: × 상세 영역 (TODO) 재생좋아요즐겨찾기"
+      ],
+      "accessibility": [],
+      "registered": true,
+      "createFootprintCalls": 1,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "B"
+        },
+        {
+          "type": "cta_click",
+          "variant": "B"
+        },
+        {
+          "type": "register_success",
+          "variant": "B"
+        }
+      ],
+      "stepsPassed": 6,
+      "completed": true
+    },
+    {
+      "id": "P02",
+      "name": "박정우",
+      "variant": "A",
+      "scenario": {
+        "variant": "A",
+        "location": "ok",
+        "markers": "near",
+        "openMarker": "near",
+        "clickCta": false,
+        "registerAttempts": []
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        },
+        {
+          "name": "반경 안 발자국 열기",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"음악 남기기\"",
+        "visible footprints: 1",
+        "sheet: × 상세 영역 (TODO) 재생좋아요즐겨찾기"
+      ],
+      "accessibility": [],
+      "registered": false,
+      "createFootprintCalls": 0,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "A"
+        }
+      ],
+      "stepsPassed": 3,
+      "completed": true
+    },
+    {
+      "id": "P03",
+      "name": "이수아",
+      "variant": "B",
+      "scenario": {
+        "variant": "B",
+        "location": "ok",
+        "markers": "near",
+        "clickCta": true,
+        "registerAttempts": [
+          "DUPLICATE_SONG",
+          "success"
+        ],
+        "message": "공연 끝나고 걷던 길",
+        "retrySong": "song-002"
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        },
+        {
+          "name": "CTA 클릭 → 등록 화면",
+          "ok": true
+        },
+        {
+          "name": "곡 선택·메시지 입력·등록",
+          "ok": true
+        },
+        {
+          "name": "등록 실패 안내 (DUPLICATE_SONG) 후 재시도",
+          "ok": true
+        },
+        {
+          "name": "등록 성공 후 지도 복귀",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"이 장소에 첫 음악 남기기\"",
+        "visible footprints: 1",
+        "alert: 이미 등록된 노래입니다"
+      ],
+      "accessibility": [],
+      "registered": true,
+      "createFootprintCalls": 2,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "B"
+        },
+        {
+          "type": "cta_click",
+          "variant": "B"
+        },
+        {
+          "type": "register_success",
+          "variant": "B"
+        }
+      ],
+      "stepsPassed": 6,
+      "completed": true
+    },
+    {
+      "id": "P04",
+      "name": "최민석",
+      "variant": "A",
+      "scenario": {
+        "variant": "A",
+        "location": "denied",
+        "markers": "near",
+        "clickCta": true,
+        "registerAttempts": []
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "위치 권한 거부 안내 확인",
+          "ok": true
+        },
+        {
+          "name": "CTA 클릭 → 등록 화면",
+          "ok": true
+        },
+        {
+          "name": "위치 없이 등록 시도 불가 확인",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"음악 남기기\"",
+        "alert: 위치 권한이 필요해요. 브라우저 설정에서 허용해 주세요.",
+        "register button disabled without location"
+      ],
+      "accessibility": [],
+      "registered": false,
+      "createFootprintCalls": 0,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "A"
+        },
+        {
+          "type": "cta_click",
+          "variant": "A"
+        }
+      ],
+      "stepsPassed": 4,
+      "completed": true
+    },
+    {
+      "id": "P05",
+      "name": "정예린",
+      "variant": "B",
+      "scenario": {
+        "variant": "B",
+        "location": "ok",
+        "markers": "far",
+        "openMarker": "far",
+        "clickCta": false,
+        "registerAttempts": []
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (far)",
+          "ok": true
+        },
+        {
+          "name": "반경 밖 발자국 열기",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"이 장소에 첫 음악 남기기\"",
+        "visible footprints: 1",
+        "alert: 반경 2km 안에서만 확인할 수 있어요."
+      ],
+      "accessibility": [],
+      "registered": false,
+      "createFootprintCalls": 0,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "B"
+        }
+      ],
+      "stepsPassed": 3,
+      "completed": true
+    },
+    {
+      "id": "P06",
+      "name": "Tanaka Yuki",
+      "variant": "A",
+      "scenario": {
+        "variant": "A",
+        "location": "ok",
+        "markers": "near",
+        "clickCta": false,
+        "registerAttempts": []
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"음악 남기기\"",
+        "visible footprints: 1"
+      ],
+      "accessibility": [],
+      "registered": false,
+      "createFootprintCalls": 0,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "A"
+        }
+      ],
+      "stepsPassed": 2,
+      "completed": true
+    },
+    {
+      "id": "P07",
+      "name": "한도윤",
+      "variant": "B",
+      "scenario": {
+        "variant": "B",
+        "location": "ok",
+        "markers": "near",
+        "clickCta": true,
+        "registerAttempts": [
+          "success"
+        ],
+        "message": "",
+        "retryMessage": "아내와 처음 온 곳"
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        },
+        {
+          "name": "CTA 클릭 → 등록 화면",
+          "ok": true
+        },
+        {
+          "name": "곡 선택·메시지 입력·등록",
+          "ok": true
+        },
+        {
+          "name": "빈 메시지 검증 안내 후 다시 입력",
+          "ok": true
+        },
+        {
+          "name": "등록 성공 후 지도 복귀",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"이 장소에 첫 음악 남기기\"",
+        "visible footprints: 1",
+        "alert: 곡을 선택하고 메시지를 1~200자로 입력해 주세요."
+      ],
+      "accessibility": [],
+      "registered": true,
+      "createFootprintCalls": 1,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "B"
+        },
+        {
+          "type": "cta_click",
+          "variant": "B"
+        },
+        {
+          "type": "register_success",
+          "variant": "B"
+        }
+      ],
+      "stepsPassed": 6,
+      "completed": true
+    },
+    {
+      "id": "P08",
+      "name": "오세린",
+      "variant": "A",
+      "scenario": {
+        "variant": "A",
+        "location": "ok",
+        "markers": "none",
+        "clickCta": false,
+        "registerAttempts": []
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (none)",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"음악 남기기\"",
+        "visible footprints: 0"
+      ],
+      "accessibility": [],
+      "registered": false,
+      "createFootprintCalls": 0,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "A"
+        }
+      ],
+      "stepsPassed": 2,
+      "completed": true
+    },
+    {
+      "id": "P09",
+      "name": "강태호",
+      "variant": "A",
+      "scenario": {
+        "variant": "A",
+        "location": "ok",
+        "markers": "near",
+        "clickCta": true,
+        "registerAttempts": [
+          "network",
+          "success"
+        ],
+        "message": "오늘의 러닝 BGM"
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        },
+        {
+          "name": "CTA 클릭 → 등록 화면",
+          "ok": true
+        },
+        {
+          "name": "곡 선택·메시지 입력·등록",
+          "ok": true
+        },
+        {
+          "name": "등록 실패 안내 (network) 후 재시도",
+          "ok": true
+        },
+        {
+          "name": "등록 성공 후 지도 복귀",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"음악 남기기\"",
+        "visible footprints: 1",
+        "alert: 네트워크 연결을 확인하고 다시 시도해 주세요."
+      ],
+      "accessibility": [],
+      "registered": true,
+      "createFootprintCalls": 2,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "A"
+        },
+        {
+          "type": "cta_click",
+          "variant": "A"
+        },
+        {
+          "type": "register_success",
+          "variant": "A"
+        }
+      ],
+      "stepsPassed": 6,
+      "completed": true
+    },
+    {
+      "id": "P10",
+      "name": "윤지민",
+      "variant": "B",
+      "scenario": {
+        "variant": "B",
+        "location": "ok",
+        "markers": "near",
+        "clickCta": true,
+        "registerAttempts": [
+          "success"
+        ],
+        "message": "학교 앞 카페 거리",
+        "accessibilityAudit": true
+      },
+      "steps": [
+        {
+          "name": "지도 진입과 실험 variant 고정",
+          "ok": true
+        },
+        {
+          "name": "지도 마커 확인 (near)",
+          "ok": true
+        },
+        {
+          "name": "스크린리더 관점 접근성 점검",
+          "ok": true
+        },
+        {
+          "name": "CTA 클릭 → 등록 화면",
+          "ok": true
+        },
+        {
+          "name": "등록 폼 레이블 점검",
+          "ok": true
+        },
+        {
+          "name": "곡 선택·메시지 입력·등록",
+          "ok": true
+        },
+        {
+          "name": "등록 성공 후 지도 복귀",
+          "ok": true
+        }
+      ],
+      "observations": [
+        "guide CTA: \"이 장소에 첫 음악 남기기\"",
+        "visible footprints: 1"
+      ],
+      "accessibility": [
+        {
+          "check": "지도 발자국 마커의 접근 가능한 이름",
+          "pass": false,
+          "detail": [
+            ""
+          ]
+        },
+        {
+          "check": "안내 CTA 가 이름 있는 링크로 노출",
+          "pass": true
+        },
+        {
+          "check": "select 레이블 연결",
+          "pass": false
+        },
+        {
+          "check": "textarea 레이블 연결",
+          "pass": false
+        }
+      ],
+      "registered": true,
+      "createFootprintCalls": 1,
+      "events": [
+        {
+          "type": "exposure",
+          "variant": "B"
+        },
+        {
+          "type": "cta_click",
+          "variant": "B"
+        },
+        {
+          "type": "register_success",
+          "variant": "B"
+        }
+      ],
+      "stepsPassed": 7,
+      "completed": true
+    }
+  ]
+}

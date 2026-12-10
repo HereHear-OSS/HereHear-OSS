@@ -16,7 +16,8 @@ export async function mockSupabase(page, { markers = [], createFootprint = [] } 
   await page.route(`${BASE}/rest/v1/rpc/create_footprint`, (route) => {
     calls.createFootprint.push(route.request().postDataJSON());
     const next = createResponses.shift() ?? { status: 200, json: { id: 'created' } };
-    return route.fulfill(next);
+    // 'abort' 는 연결 끊김을 흉내 낸다 (fetch 가 TypeError 로 실패 → 앱의 NETWORK 오류).
+    return next === 'abort' ? route.abort('internetdisconnected') : route.fulfill(next);
   });
   // 지도 타일은 외부 서비스이므로 막는다. (테스트가 외부 네트워크 상태에 흔들리지 않게)
   await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());

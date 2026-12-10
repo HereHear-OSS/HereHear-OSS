@@ -5,6 +5,7 @@ import RegisterPage from './RegisterPage';
 import { createFootprint } from '../services/footprintService';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { useFeatures } from '../components/common/FeatureProvider';
+import { EVENTS_KEY } from '../lib/experimentEvents';
 
 // 12주차 TDD 사이클 4: 등록 결과 처리 (TODO 7주: 성공 처리, TODO 8주: 서버 오류 표시)
 vi.mock('../services/footprintService', () => ({ createFootprint: vi.fn() }));
@@ -99,5 +100,40 @@ describe('RegisterPage 등록 결과', () => {
     renderAtRegister();
     expect(screen.getByRole('heading', { name: '음악 등록 준비 중' })).toBeInTheDocument();
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+  });
+});
+
+// 13주차: 핵심 지표(등록 전환율)를 위해 등록 성공을 같은 실험 variant 로 기록한다.
+describe('RegisterPage 실험 지표', () => {
+  const ownEvents = () => JSON.parse(localStorage.getItem(EVENTS_KEY) ?? '[]');
+  beforeEach(() => localStorage.clear());
+
+  test('실험 대상이면 등록 성공 시 register_success 를 variant 와 함께 기록한다', async () => {
+    useFeatures.mockReturnValue({ flags: { musicRegistration: true }, visitorId: 'visitor-b', variant: 'B' });
+    createFootprint.mockResolvedValue({ id: 'fp-1' });
+    renderAtRegister();
+    submit();
+    await screen.findByRole('heading', { name: '지도 화면' });
+    expect(ownEvents()).toEqual([expect.objectContaining({
+      experiment: 'discovery-cta-v1', variant: 'B', visitorId: 'visitor-b', type: 'register_success',
+    })]);
+  });
+
+  test('등록이 실패하거나 실험이 꺼져 있으면 기록하지 않는다', async () => {
+    useFeatures.mockReturnValue({ flags: { musicRegistration: true }, visitorId: 'visitor-a', variant: 'A' });
+    createFootprint.mockRejectedValue({ message: 'DUPLICATE_SONG', code: 'P0001' });
+    renderAtRegister();
+    submit();
+    await screen.findByRole('alert');
+    expect(ownEvents()).toEqual([]);
+  });
+
+  test('variant 가 없으면(실험 OFF) 성공해도 기록하지 않는다', async () => {
+    useFeatures.mockReturnValue({ flags: { musicRegistration: true }, visitorId: 'visitor-x', variant: null });
+    createFootprint.mockResolvedValue({ id: 'fp-2' });
+    renderAtRegister();
+    submit();
+    await screen.findByRole('heading', { name: '지도 화면' });
+    expect(ownEvents()).toEqual([]);
   });
 });
